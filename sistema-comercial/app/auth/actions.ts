@@ -180,7 +180,8 @@ export async function criarProposta(prevState: any, formData: FormData) {
 
   // 1. Coleta de Dados Básicos e Itens
   const cliente_name = formData.get('cliente') as string
-  const cliente_email = formData.get('cliente_email') as string
+  const cliente_id = (formData.get('cliente_id') as string | null) || null
+  const cliente_email = (formData.get('cliente_email') as string || '').trim()
   const potencia_kwp = Number(formData.get('potencia'))
   const valor_total = Number(formData.get('valor'))
   const itens_config = JSON.parse(formData.get('itens_lista') as string)
@@ -205,7 +206,7 @@ export async function criarProposta(prevState: any, formData: FormData) {
 
   if (error || !proposta) return { error: "Erro ao salvar proposta no banco de dados." }
 
-  // 4. Automação de PDF e E-mail
+  // 4. Automação de PDF, envio e anexo no repositório do cliente
   try {
     const pdf = await gerarPdfProposta({
       id: proposta.id,
@@ -220,7 +221,58 @@ export async function criarProposta(prevState: any, formData: FormData) {
     
     const pdfBuffer = Buffer.from(pdf.output('arraybuffer'))
     const safeName = cliente_name.normalize('NFD').replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, '_')
+    const arquivoNome = `Proposta_Solar_${safeName}.pdf`
     const recipients = [user.email, cliente_email].filter(Boolean) as string[]
+
+    try {
+      if (cliente_id) {
+        const { data: campoExiste } = await supabase
+          .from('config_campos_repositorio')
+          .select('id')
+          .eq('nome', 'Proposta Comercial')
+          .eq('ativo', true)
+          .maybeSingle()
+
+        let campoId = campoExiste?.id ?? null
+
+        if (!campoId) {
+          const { data: novoCampo, error: erroCampo } = await supabase
+            .from('config_campos_repositorio')
+            .insert({
+              nome: 'Proposta Comercial',
+              tipo: 'pdf',
+              obrigatorio: false,
+              ordem: 999,
+              ativo: true,
+            })
+            .select('id')
+            .single()
+
+          if (!erroCampo && novoCampo) campoId = novoCampo.id
+        }
+
+        const storagePath = `${cliente_id}/proposta_${proposta.id}.pdf`
+
+        const { error: uploadError } = await supabase.storage
+          .from('repositorio_clientes')
+          .upload(storagePath, pdfBuffer, {
+            contentType: 'application/pdf',
+            upsert: true,
+          })
+
+        if (!uploadError && campoId) {
+          await supabase.from('arquivos_clientes').upsert({
+            cliente_id: cliente_id,
+            campo_id: campoId,
+            caminho_storage: storagePath,
+            nome_arquivo: arquivoNome,
+            enviado_em: new Date().toISOString(),
+          }, { onConflict: 'cliente_id,campo_id' })
+        }
+      }
+    } catch (repoError) {
+      console.error('Erro ao anexar proposta no repositório do cliente:', repoError)
+    }
 
     await resend.emails.send({
       from: 'Asaweb <noreply@asaweb.tech>',
@@ -241,7 +293,7 @@ export async function criarProposta(prevState: any, formData: FormData) {
         </div>
       `,
       attachments: [{
-        filename: `Proposta_Solar_${safeName}.pdf`,
+        filename: arquivoNome,
         content: pdfBuffer,
       }],
     })

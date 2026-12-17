@@ -37,8 +37,10 @@ export function PainelComercialCliente({
   const [erroAtividades, setErroAtividades] = useState(false);
 
   const consumo = Number(cliente.consumo_medio_kwh || 0);
-  const demandaEstimada = Number(cliente.demanda_estimada_kw || 0);
-  const potenciaSugerida = Number(cliente.potencia_sugerida_kwp || 0);
+  const potenciaCalculada = consumo > 0 ? Number((consumo / 120).toFixed(2)) : 0;
+  const demandaCalculada = potenciaCalculada > 0 ? Number((potenciaCalculada * 0.82).toFixed(2)) : 0;
+  const demandaEstimada = Number(cliente.demanda_estimada_kw ?? demandaCalculada);
+  const potenciaSugerida = Number(cliente.potencia_sugerida_kwp ?? potenciaCalculada);
   const ultimaProposta = propostas[0];
 
   useEffect(() => {

@@ -134,7 +134,7 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
         </div>
 
         {/* Card de Assinatura - Contexto Separado */}
-        <div className="bg-slate-900 rounded-4xl p-8 text-white shadow-2xl shadow-slate-200 overflow-hidden relative group">
+        {/* <div className="bg-slate-900 rounded-4xl p-8 text-white shadow-2xl shadow-slate-200 overflow-hidden relative group">
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:rotate-12 transition-transform duration-500">
             <CreditCard size={120} />
           </div>
@@ -162,7 +162,7 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
                </Link>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   )

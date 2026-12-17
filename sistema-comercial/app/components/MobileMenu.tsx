@@ -35,13 +35,13 @@ export default function MobileMenu({ isPro }: { isPro: boolean }) {
             Propostas
           </Link>
 
-          <Link
+          {/* <Link
             href="/planos"
             onClick={() => setIsMenuOpen(false)}
             className="text-sm font-bold text-slate-600"
           >
             Planos
-          </Link>
+          </Link> */}
 
           {isPro && (
             <div>

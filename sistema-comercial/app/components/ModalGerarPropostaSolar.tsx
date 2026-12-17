@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useEffect, useState, useTransition } from 'react';
 import { X, Calculator, Plus, Trash2 } from 'lucide-react';
 import AnaliseTecnica from '../proposta/nova/AnaliseTecnica';
 import { criarProposta } from '@/app/auth/actions';
@@ -29,6 +29,12 @@ export function ModalGerarPropostaSolar({ cliente, onClose, onSuccess }: ModalGe
   const [itens, setItens] = useState<ItemProposta[]>([
     { descricao: 'Kit Solar Fotovoltaico Profissional', quantidade: 1, valorUnitario: 0 }
   ]);
+
+  useEffect(() => {
+    if (cliente?.email) {
+      setClienteEmail(cliente.email);
+    }
+  }, [cliente?.email]);
 
   if (!cliente) return null;
 
@@ -69,9 +75,15 @@ export function ModalGerarPropostaSolar({ cliente, onClose, onSuccess }: ModalGe
   const handleSubmitFinal = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!cliente?.id) {
+      alert('Cliente não identificado para gerar a proposta.');
+      return;
+    }
+
     const formData = new FormData();
     formData.append('cliente', cliente.nome);
-    formData.append('cliente_email', clienteEmail);
+    formData.append('cliente_id', cliente.id);
+    formData.append('cliente_email', (clienteEmail || cliente.email || '').trim());
     formData.append('potencia', potencia.toString());
     formData.append('valor', valorTotalCalculado.toString());
     formData.append('itens_lista', JSON.stringify(itens));

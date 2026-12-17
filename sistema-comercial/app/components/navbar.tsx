@@ -44,7 +44,7 @@ export default async function Navbar() {
         <nav className="hidden md:flex gap-6">
           <Link href="/" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Dashboard</Link>
           <Link href="/proposta" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Propostas</Link>
-          <Link href="/planos" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Planos</Link>
+          {/* <Link href="/planos" className="text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">Planos</Link> */}
           {isPro && (
             <div className="relative group">
               <button className="flex items-center gap-1 text-sm font-bold text-slate-600 hover:text-blue-600 transition-colors">
