@@ -6,7 +6,7 @@ on:
       - "front-contratos-next/**"
       - ".github/workflows/ci-front-publico.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "front-contratos-next/**"
       - ".github/workflows/ci-front-publico.yml"
