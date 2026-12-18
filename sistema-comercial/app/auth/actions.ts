@@ -9,6 +9,7 @@ import { gerarPdfProposta } from '@/lib/pdf-generator'
 import { resend } from '@/lib/mail'
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe'
+import Stripe from 'stripe'
 
 export async function login(formData: FormData) {
   const supabase = await createClient()
@@ -154,7 +155,7 @@ export async function updatePassword(formData: FormData) {
   redirect('/?message=Senha atualizada com sucesso');
 }
 
-export async function criarProposta(prevState: any, formData: FormData) {
+export async function criarProposta(_prevState: unknown, formData: FormData) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   
@@ -354,7 +355,7 @@ function renderWhitelabelHTML(cliente: string, consultor?: string) {
   `;
 }
 
-export async function updateProfile(prevState: any, formData: FormData) {
+export async function updateProfile(_prevState: unknown, formData: FormData) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   
