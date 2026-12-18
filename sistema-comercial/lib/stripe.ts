@@ -6,7 +6,6 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  // Remova a linha apiVersion ou use uma versão estável conhecida:
-  apiVersion: '2024-12-18.acacia' as any, 
+  apiVersion: '2024-12-18.acacia',
   typescript: true,
 });
