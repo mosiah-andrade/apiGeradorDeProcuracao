@@ -3,7 +3,7 @@
 import { login } from '@/app/auth/actions'
 import Link from 'next/link'
 
-export default function LoginForm({ error, message }: { error?: string; message?: string }) {
+export default function LoginForm() {
   return (
     <div className="bg-white p-8 rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100">
       <h2 className="text-xl font-semibold text-slate-800 mb-6">Acesse sua conta</h2>
