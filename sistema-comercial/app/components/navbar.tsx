@@ -1,6 +1,7 @@
 // components/Navbar.tsx
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
+import Image from 'next/image'
 import MobileMenu from './MobileMenu' // Importe o novo componente
 import { ChevronDown } from "lucide-react";
 import { NotificationBell } from './NotificationBell';
@@ -19,7 +20,7 @@ export default async function Navbar() {
   const nome = perfilInicial?.full_name || "Usuário"
   const email = user.email
   const avatar = perfilInicial?.avatar_url
-  const { data: subscription, error } = await supabase
+  const { data: subscription } = await supabase
     .from('subscriptions')
     .select('status')
     .eq('user_id', user.id)
@@ -95,10 +96,13 @@ export default async function Navbar() {
             <p className="text-xs font-bold text-slate-900 leading-none">Olá, {nome.split(' ')[0]}</p>
             <p className="text-[10px] text-slate-400 mt-1 font-medium">{email}</p>
           </div>
-          <img 
-            src={avatar || '/default-avatar.png'} 
-            alt="avatar" 
-            className="w-10 h-10 rounded-full border border-slate-100 object-cover" 
+          <Image
+            src={avatar || '/default-avatar.png'}
+            alt="avatar"
+            width={40}
+            height={40}
+            unoptimized
+            className="w-10 h-10 rounded-full border border-slate-100 object-cover"
           />
         </Link>
         
