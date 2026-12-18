@@ -26,10 +26,13 @@ jobs:
           cache-dependency-path: sistema-comercial/package-lock.json
       - name: Install locked dependencies
         run: npm ci
-      - name: ESLint report
-        continue-on-error: true
+      - name: ESLint
         run: npm run lint
       - name: TypeScript
         run: npx tsc --noEmit
       - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-service-role-key
         run: npm run build
