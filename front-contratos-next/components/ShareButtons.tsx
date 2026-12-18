@@ -57,7 +57,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
             className="share-btn"
             // Mantemos apenas a cor dinâmica aqui, o resto está no CSS
             style={{ 
-              ['--hover-color' as any]: link.color 
+              ['--hover-color' as `--${string}`]: link.color 
             }}
             onMouseOver={(e) => {
               e.currentTarget.style.backgroundColor = link.color;
