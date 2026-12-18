@@ -3,6 +3,7 @@
 import { updateProfile } from '@/app/auth/actions'
 import { useActionState, useState, useEffect } from 'react'
 import AvatarUpload from '@/app/components/AvatarUpload'
+import Image from 'next/image'
 import { toast } from 'sonner'
 
 import { Settings, User, Building2, ExternalLink, type LucideIcon } from 'lucide-react'
@@ -95,8 +96,8 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: PerfilIni
                      {isEditing ? (
                         <AvatarUpload url={avatarUrl} onUpload={setAvatarUrl} />
                      ) : (
-                        <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center">
-                            {avatarUrl ? <img src={avatarUrl} alt="Avatar do perfil" className="w-full h-full object-cover" /> : <User size={30} className="text-slate-300" />}
+                        <div className="relative w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center">
+                            {avatarUrl ? <Image src={avatarUrl} alt="Avatar do perfil" fill sizes="80px" unoptimized className="object-cover" /> : <User size={30} className="text-slate-300" />}
                         </div>
                      )}
                   </div>
@@ -106,7 +107,7 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: PerfilIni
                         <AvatarUpload url={logoUrl} onUpload={setLogoUrl} />
                      ) : (
                         <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center p-3">
-                            {logoUrl ? <img src={logoUrl} alt="Logo da empresa" className="w-full h-full object-contain" /> : <Building2 size={30} className="text-slate-300" />}
+                            {logoUrl ? <Image src={logoUrl} alt="Logo da empresa" fill sizes="80px" unoptimized className="object-contain" /> : <Building2 size={30} className="text-slate-300" />}
                         </div>
                      )}
                   </div>
