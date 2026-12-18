@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { ClipboardCheck, Plus, Settings, Users } from 'lucide-react';
 
@@ -62,7 +62,7 @@ function removerStatusDuplicados(statuses: StatusColuna[]) {
 }
 
 export default function KanbanPage() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [abaAtiva, setAbaAtiva] = useState<'comercial' | 'homologacao'>('comercial');
   const [colunas, setColunas] = useState<StatusColuna[]>([]);
   const [clientes, setClientes] = useState<ClienteCard[]>([]);
@@ -71,7 +71,7 @@ export default function KanbanPage() {
   const [mostrarConfig, setMostrarConfig] = useState(false);
   
   const [clienteSelecionadoFichaId, setClienteSelecionadoFichaId] = useState<string | null>(null);
-  const [clienteParaProposta, setClienteParaProposta] = useState<any | null>(null);
+  const [clienteParaProposta, setClienteParaProposta] = useState<ClienteCard | null>(null);
   const [isNovoClienteModalOpen, setIsNovoClienteModalOpen] = useState(false);
   const [projetoParaAbrirId, setProjetoParaAbrirId] = useState<string | null>(null);
 
@@ -93,8 +93,8 @@ export default function KanbanPage() {
         // se não tiver o tipo que usamos, ignora (proteção mínima)
         return;
       }
-    } catch (err) {
-      // se falhar ao ler types, continua (não bloqueia a rolagem)
+    } catch {
+      // Se falhar ao ler types, continua sem bloquear a rolagem.
     }
 
     const rect = el.getBoundingClientRect();
@@ -113,12 +113,13 @@ export default function KanbanPage() {
   async function carregarDadosKanban() {
     setLoading(true);
     try {
-      let { data: statusData, error: statusError } = await supabase
+      const { data: statusInicial, error: statusError } = await supabase
         .from('kanban_status')
         .select('*')
         .order('ordem', { ascending: true });
 
       if (statusError) throw statusError;
+      let statusData = statusInicial;
 
       // Evita que duas montagens simultâneas da página criem os status padrão em duplicidade.
       if (!statusData || statusData.length === 0) {
@@ -171,15 +172,21 @@ export default function KanbanPage() {
   }
 
   useEffect(() => {
-    carregarDadosKanban();
+    const inicial = window.setTimeout(() => void carregarDadosKanban(), 0);
+    return () => window.clearTimeout(inicial);
+    // A carga inicial ocorre uma vez ao montar a página.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     const projetoId = new URLSearchParams(window.location.search).get('projeto');
     if (!projetoId) return;
 
-    setAbaAtiva('homologacao');
-    setProjetoParaAbrirId(projetoId);
+    const inicializarProjeto = window.setTimeout(() => {
+      setAbaAtiva('homologacao');
+      setProjetoParaAbrirId(projetoId);
+    }, 0);
+    return () => window.clearTimeout(inicializarProjeto);
   }, []);
 
   async function adicionarColuna(e: React.FormEvent) {
