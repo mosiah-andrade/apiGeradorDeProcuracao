@@ -445,7 +445,7 @@ export function useHomologacaoKanban() {
         );
       });
     }
-  }, [clientes]);
+  }, [clientes, supabase]);
 
   async function handleColunaDrop(sourceIndex: number, targetIndex: number) {
     if (sourceIndex === targetIndex) return;
