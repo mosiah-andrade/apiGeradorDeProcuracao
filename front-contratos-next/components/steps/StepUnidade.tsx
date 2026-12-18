@@ -15,7 +15,7 @@ export default function StepUnidade({ formData, handleChange }: Props) {
           <label htmlFor="concessionaria" style={{color: 'black'}}>Concessionária</label>
           <ComboboxConcessionaria 
             value={formData.concessionaria} 
-            onChange={(slug) => {
+            onChange={(slug: string) => {
               handleChange({ target: { name: 'concessionaria', value: slug } } as unknown as ChangeEvent<HTMLInputElement>);
             }} 
           />
