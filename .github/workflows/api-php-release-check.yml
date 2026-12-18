@@ -1,0 +1,59 @@
+name: Manual - API PHP Release Check
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_review:
+        description: "Confirme que revisou o backup, config.php fora do Git e os modelos DOCX"
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "YES"
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    name: Validate API package before manual Hostinger release
+    if: inputs.confirm_review == 'YES'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Verify API files are present
+        shell: bash
+        run: |
+          test -f API-PHP/index.php || {
+            echo "::error::API-PHP/index.php is not tracked yet. Restore the API files before release."
+            exit 1
+          }
+          find API-PHP -type f -name '*.php' ! -name 'config.example.php' -print
+
+      - name: Validate PHP syntax
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            php -l "$file"
+          done < <(find API-PHP -type f -name '*.php' ! -name 'config.example.php' -print)
+
+      - name: Verify production secrets are not tracked
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)config\.php$'; then
+            echo "::error::config.php must remain on the server and outside Git."
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)~\$.*\.docx$'; then
+            echo "::error::Word temporary files must not be released."
+            exit 1
+          fi
+          echo "Checks passed. This workflow DOES NOT deploy or modify Hostinger."
