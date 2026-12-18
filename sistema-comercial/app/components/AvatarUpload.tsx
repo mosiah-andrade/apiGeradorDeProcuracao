@@ -1,6 +1,7 @@
 'use client'
 import { useState, useRef, useCallback } from 'react'
 import Cropper, { type Area } from 'react-easy-crop'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner';
 
@@ -131,7 +132,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
       {/* Visualização do Avatar Atual (Sempre Quadrado) */}
       <div className="relative w-24 h-24 bg-slate-100 rounded-3xl overflow-hidden border-2 border-slate-200 shadow-inner flex items-center justify-center">
         {url ? (
-          <img src={url} alt="Avatar" className="w-full h-full object-cover" />
+          <Image src={url} alt="Avatar" width={96} height={96} unoptimized className="w-full h-full object-cover" />
         ) : (
           <span className="text-4xl">👤</span>
         )}
