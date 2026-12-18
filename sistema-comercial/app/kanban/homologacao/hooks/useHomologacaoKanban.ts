@@ -217,7 +217,8 @@ function erroDeColunaPrazoAusente(error: unknown) {
 }
 
 function projetoParaBancoSemPrazoEm(cliente: HomologacaoCard) {
-  const { prazo_em, ...projeto } = projetoParaBanco(cliente);
+  const projeto = projetoParaBanco(cliente);
+  delete (projeto as Partial<typeof projeto>).prazo_em;
   return projeto;
 }
 
