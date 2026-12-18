@@ -8,16 +8,24 @@ interface Props {
 }
 
 export default function StepUnidade({ formData, handleChange }: Props) {
+  const updateField = (name: string, value: string) => {
+    handleChange({
+      target: { name, value },
+    } as unknown as ChangeEvent<HTMLInputElement>);
+  };
+
   return (
     <div className="step-content">
       <div className="row form-group">
         <div className="half">
           <label htmlFor="concessionaria" style={{color: 'black'}}>Concessionária</label>
-          <ComboboxConcessionaria 
-            value={formData.concessionaria} 
-            onChange={(slug: string) => {
-              handleChange({ target: { name: 'concessionaria', value: slug } } as unknown as ChangeEvent<HTMLInputElement>);
-            }} 
+          <ComboboxConcessionaria
+            value={formData.concessionaria}
+            onChange={(slug, concessionaria) => {
+              updateField('concessionaria', slug);
+              updateField('cidade_concessionaria', concessionaria?.cidade_sede ?? '');
+              updateField('cnpj_concessionaria', concessionaria?.cnpj ?? '');
+            }}
           />
         </div>
 
