@@ -6,7 +6,7 @@ import { sendWelcomeEmail } from '@/lib/mail'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { gerarPdfProposta } from '@/lib/pdf-generator'
-import { resend } from '@/lib/mail'
+import { getResendClient } from '@/lib/mail'
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe'
 import Stripe from 'stripe'
@@ -275,7 +275,7 @@ export async function criarProposta(_prevState: unknown, formData: FormData) {
       console.error('Erro ao anexar proposta no repositório do cliente:', repoError)
     }
 
-    await resend.emails.send({
+    await getResendClient().emails.send({
       from: 'Asaweb <noreply@asaweb.tech>',
       to: recipients,
       replyTo: user.email!,
