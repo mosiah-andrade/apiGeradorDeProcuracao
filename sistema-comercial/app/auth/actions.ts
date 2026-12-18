@@ -329,7 +329,7 @@ export async function reenviarEmailProposta(propostaId: string) {
   const recipients = [user.email].filter(Boolean) as string[];
   if (proposta.cliente_email) recipients.push(proposta.cliente_email);
 
-  await resend.emails.send({
+  await getResendClient().emails.send({
     from: 'Asaweb <noreply@asaweb.tech>',
     to: recipients,
     replyTo: user.email!,
