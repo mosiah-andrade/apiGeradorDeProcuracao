@@ -37,18 +37,20 @@ export async function POST(req: Request) {
       const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
       if (!subscriptionId) throw new Error('Subscription não encontrada na sessão.');
       const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+      const subscriptionItem = subscription.items.data[0];
+      if (!subscriptionItem) throw new Error('Item da assinatura não encontrado.');
 
       // 3. Inserir na tabela de subscrições
       const { error } = await supabaseAdmin.from('subscriptions').upsert({
         id: subscription.id,
         user_id: userId,
         status: subscription.status,
-        price_id: subscription.items.data[0].price.id,
-        quantity: subscription.items.data[0].quantity || 1,
+        price_id: subscriptionItem.price.id,
+        quantity: subscriptionItem.quantity || 1,
         cancel_at_period_end: subscription.cancel_at_period_end,
         // Conversão de Timestamps para ISO String garantida
-        current_period_start: new Date(subscription.current_period_start * 1000).toISOString(),
-        current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
+        current_period_start: new Date(subscriptionItem.current_period_start * 1000).toISOString(),
+        current_period_end: new Date(subscriptionItem.current_period_end * 1000).toISOString(),
         created: new Date(subscription.created * 1000).toISOString(),
       });
 
