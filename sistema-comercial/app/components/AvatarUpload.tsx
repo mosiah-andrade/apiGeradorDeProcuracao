@@ -8,9 +8,9 @@ import { toast } from 'sonner';
 // Função auxiliar para transformar o corte do canvas em uma imagem blob/file
 const getCroppedImg = async (imageSrc: string, pixelCrop: Area): Promise<File | null> => {
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
+    const img = document.createElement('img');
     img.addEventListener('load', () => resolve(img));
-    img.addEventListener('error', (error) => reject(error));
+    img.addEventListener('error', (event: Event) => reject(event));
     img.src = imageSrc;
   });
 
