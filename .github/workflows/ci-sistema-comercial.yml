@@ -1,0 +1,35 @@
+name: CI - Sistema Comercial
+on:
+  pull_request:
+    paths: ["sistema-comercial/**", ".github/workflows/ci-sistema-comercial.yml"]
+  push:
+    branches: ["**"]
+    paths: ["sistema-comercial/**", ".github/workflows/ci-sistema-comercial.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-sistema-comercial-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: sistema-comercial
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: sistema-comercial/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: ESLint report
+        continue-on-error: true
+        run: npm run lint
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: Production build
+        run: npm run build
