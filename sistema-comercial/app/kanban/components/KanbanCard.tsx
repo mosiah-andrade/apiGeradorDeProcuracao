@@ -1,10 +1,23 @@
 import { User, Calculator, GripVertical } from 'lucide-react';
 
+interface ClienteKanban {
+  id: string;
+  nome: string;
+  email?: string | null;
+  telefone?: string | null;
+  status_id?: string | null;
+  cidade?: string | null;
+  estado?: string | null;
+  documento?: string | null;
+  concessionaria?: string | null;
+  codigo_uc?: string | null;
+}
+
 interface KanbanCardProps {
-  cliente: any;
+  cliente: ClienteKanban;
   ehColunaProposta?: boolean;
   onClick: (clienteId: string) => void;
-  onPropostaClick?: (cliente: any) => void;
+  onPropostaClick?: (cliente: ClienteKanban) => void;
   isOrfan?: boolean;
 }
 
