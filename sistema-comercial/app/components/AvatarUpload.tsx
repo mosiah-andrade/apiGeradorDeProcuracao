@@ -1,11 +1,11 @@
 'use client'
 import { useState, useRef, useCallback } from 'react'
-import Cropper from 'react-easy-crop'
+import Cropper, { type Area } from 'react-easy-crop'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner';
 
 // Função auxiliar para transformar o corte do canvas em uma imagem blob/file
-const getCroppedImg = async (imageSrc: string, pixelCrop: any): Promise<File | null> => {
+const getCroppedImg = async (imageSrc: string, pixelCrop: Area): Promise<File | null> => {
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image();
     img.addEventListener('load', () => resolve(img));
@@ -59,7 +59,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
   const [imageToCrop, setImageToCrop] = useState<string | null>(null)
   const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
 
   // 1. Quando o usuário seleciona um arquivo (pode ser pesado)
   const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,7 +82,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
   }
 
   // 2. Salva a área que o usuário cortou
-  const onCropComplete = useCallback((_croppedArea: any, _croppedAreaPixels: any) => {
+  const onCropComplete = useCallback((_croppedArea: Area, _croppedAreaPixels: Area) => {
     setCroppedAreaPixels(_croppedAreaPixels)
   }, [])
 
@@ -118,9 +118,9 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
       
       // Fecha o modal de corte
       setImageToCrop(null)
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error)
-      toast.error(`Erro no upload: ${error.message || 'Verifique sua conexão'}`)
+      toast.error(`Erro no upload: ${error instanceof Error ? error.message : 'Verifique sua conexão'}`)
     } finally {
       setUpLoading(false)
     }
