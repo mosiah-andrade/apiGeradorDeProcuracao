@@ -11,8 +11,8 @@ export async function POST(req: Request) {
 
   try {
     event = stripe.webhooks.constructEvent(body, sig, process.env.STRIPE_WEBHOOK_SECRET!);
-  } catch (err: any) {
-    return new NextResponse(`Webhook Error: ${err.message}`, { status: 400 });
+  } catch (err: unknown) {
+    return new NextResponse(`Webhook Error: ${err instanceof Error ? err.message : 'Invalid signature'}`, { status: 400 });
   }
 
   const { type, data } = event;
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   try {
   switch (type) {
     case 'checkout.session.completed': {
-      const session = data.object as any;
+      const session = data.object as Stripe.Checkout.Session;
       const userId = session.metadata?.userId;
 
       if (!userId) {
@@ -34,7 +34,9 @@ export async function POST(req: Request) {
         .eq('id', userId);
 
       // 2. Procurar a assinatura (usando await direto para evitar o erro de tipo Response)
-      const subscription = await stripe.subscriptions.retrieve(session.subscription as string) as any;
+      const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
+      if (!subscriptionId) throw new Error('Subscription não encontrada na sessão.');
+      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
 
       // 3. Inserir na tabela de subscrições
       const { error } = await supabaseAdmin.from('subscriptions').upsert({
@@ -59,7 +61,7 @@ export async function POST(req: Request) {
 
     case 'customer.subscription.updated':
     case 'customer.subscription.deleted': {
-    const subscription = data.object as any;
+    const subscription = data.object as Stripe.Subscription;
     
     // Remove ou atualiza o status para 'canceled' no banco
     await supabaseAdmin
@@ -73,9 +75,10 @@ export async function POST(req: Request) {
     break;
   }
   }
-} catch (error: any) {
-  console.error('Falha Crítica no Webhook:', error.message);
-  return new NextResponse(`Erro: ${error.message}`, { status: 500 });
+} catch (error: unknown) {
+  const message = error instanceof Error ? error.message : 'Erro desconhecido';
+  console.error('Falha Crítica no Webhook:', message);
+  return new NextResponse(`Erro: ${message}`, { status: 500 });
 }
 
   return NextResponse.json({ received: true });
