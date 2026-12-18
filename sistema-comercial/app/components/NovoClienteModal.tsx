@@ -55,11 +55,12 @@ export function NovoClienteModal({ isOpen, onClose, onSuccess }: NovoClienteModa
       
       onSuccess();
       onClose();
-    } catch (error: any) {
+    } catch (error: unknown) {
         // Captura as propriedades específicas do erro do Supabase ou do JavaScript
-        const errorMsg = error?.message || 'Erro desconhecido';
-        const errorDetails = error?.details || '';
-        const errorHint = error?.hint || '';
+        const supabaseError = error as { message?: string; details?: string; hint?: string };
+        const errorMsg = supabaseError.message || 'Erro desconhecido';
+        const errorDetails = supabaseError.details || '';
+        const errorHint = supabaseError.hint || '';
 
         console.error('--- DETALHES DO ERRO ---');
         console.error('Mensagem:', errorMsg);
