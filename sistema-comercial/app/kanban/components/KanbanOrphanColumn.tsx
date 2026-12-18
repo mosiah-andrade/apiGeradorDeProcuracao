@@ -1,8 +1,8 @@
 import { KanbanCard } from './KanbanCard';
-import type { ClienteData } from '@/app/components/FichaClienteDrawer/types';
+import type { ClienteKanban } from './KanbanCard';
 
 interface KanbanOrphanColumnProps {
-  clientes: ClienteData[];
+  clientes: ClienteKanban[];
   onCardDrop: (clienteId: string, statusId: string | null) => void;
   onCardClick: (clienteId: string) => void;
 }
