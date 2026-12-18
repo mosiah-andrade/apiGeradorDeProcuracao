@@ -11,7 +11,7 @@ interface Concessionaria {
 
 interface Props {
   value: string;
-  onChange: (slug: string) => void;
+  onChange: (slug: string, concessionaria: Concessionaria | undefined) => void;
 }
 
 export default function ComboboxConcessionaria({ value, onChange }: Props) {
@@ -36,7 +36,11 @@ export default function ComboboxConcessionaria({ value, onChange }: Props) {
         id="concessionaria"
         name="concessionaria"
         value={value}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={(event) => {
+          const slug = event.target.value;
+          const selecionada = concessionarias.find((item) => item.slug === slug);
+          onChange(slug, selecionada);
+        }}
         required
         aria-describedby={erro ? 'concessionaria-erro' : undefined}
       >
