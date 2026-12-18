@@ -6,6 +6,7 @@ import { ClipboardCheck, Plus, Settings, Users } from 'lucide-react';
 
 // Importações dos componentes
 import { KanbanColumn } from './components/KanbanColumn';
+import type { ClienteKanban } from './components/KanbanCard';
 import { KanbanSkeleton } from './components/KanbanSkeleton';
 import { KanbanOrphanColumn } from './components/KanbanOrphanColumn';
 import { KanbanConfigPanel } from './components/KanbanConfigPanel';
@@ -20,16 +21,6 @@ interface StatusColuna {
   cor: string;
   ordem: number;
   user_id?: string | null;
-}
-
-interface ClienteCard {
-  id: string;
-  nome: string;
-  email: string | null;
-  telefone: string | null;
-  status_id: string | null;
-  cidade: string | null;
-  estado: string | null;
 }
 
 const colunasProtegidas = ['novo lead', 'em negociação', 'proposta enviada', 'análise técnica', 'proposta comercial'];
@@ -65,13 +56,13 @@ export default function KanbanPage() {
   const supabase = useMemo(() => createClient(), []);
   const [abaAtiva, setAbaAtiva] = useState<'comercial' | 'homologacao'>('comercial');
   const [colunas, setColunas] = useState<StatusColuna[]>([]);
-  const [clientes, setClientes] = useState<ClienteCard[]>([]);
+  const [clientes, setClientes] = useState<ClienteKanban[]>([]);
   const [loading, setLoading] = useState(true);
   const [novoStatusNome, setNovoStatusNome] = useState('');
   const [mostrarConfig, setMostrarConfig] = useState(false);
   
   const [clienteSelecionadoFichaId, setClienteSelecionadoFichaId] = useState<string | null>(null);
-  const [clienteParaProposta, setClienteParaProposta] = useState<ClienteCard | null>(null);
+  const [clienteParaProposta, setClienteParaProposta] = useState<ClienteKanban | null>(null);
   const [isNovoClienteModalOpen, setIsNovoClienteModalOpen] = useState(false);
   const [projetoParaAbrirId, setProjetoParaAbrirId] = useState<string | null>(null);
 
