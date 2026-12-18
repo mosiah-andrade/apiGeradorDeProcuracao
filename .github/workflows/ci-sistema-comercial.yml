@@ -6,7 +6,7 @@ on:
       - "sistema-comercial/**"
       - ".github/workflows/ci-sistema-comercial.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "sistema-comercial/**"
       - ".github/workflows/ci-sistema-comercial.yml"
