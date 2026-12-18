@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { Plus, Trash2, FileText, Image as ImageIcon, Check, X, GripVertical } from 'lucide-react';
+import { Plus, Trash2, FileText, Image as ImageIcon, X, GripVertical } from 'lucide-react';
 
 interface CampoConfig {
   id: string;
@@ -14,7 +14,7 @@ interface CampoConfig {
 }
 
 export default function ConfiguracaoDocumentosPage() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [campos, setCampos] = useState<CampoConfig[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -27,8 +27,7 @@ export default function ConfiguracaoDocumentosPage() {
     ordem: 0
   });
 
-  async function fetchCampos() {
-    setLoading(true);
+  const fetchCampos = useCallback(async () => {
     const { data, error } = await supabase
       .from('config_campos_repositorio')
       .select('*')
@@ -40,11 +39,12 @@ export default function ConfiguracaoDocumentosPage() {
       setNovoCampo(prev => ({ ...prev, ordem: data.length + 1 }));
     }
     setLoading(false);
-  }
+  }, [supabase]);
 
   useEffect(() => {
-    fetchCampos();
-  }, []);
+    const inicial = window.setTimeout(() => void fetchCampos(), 0);
+    return () => window.clearTimeout(inicial);
+  }, [fetchCampos]);
 
     async function handleSalvarNovoCampo(e: React.FormEvent) {
     e.preventDefault();
@@ -93,9 +93,9 @@ export default function ConfiguracaoDocumentosPage() {
         // 3. Sucesso: Atualiza o estado localmente para refletir na tela imediatamente
         setCampos(prev => prev.filter(campo => campo.id !== id));
         
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Detalhes do erro na exclusão:', error);
-        alert('Erro ao excluir: ' + (error.message || 'Verifique o console do navegador'));
+        alert('Erro ao excluir: ' + (error instanceof Error ? error.message : 'Verifique o console do navegador'));
     }
     }
 
