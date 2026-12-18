@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Sun, FileText, Zap, TrendingUp, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function LandingPageVisual() {
@@ -52,10 +53,12 @@ export default function LandingPageVisual() {
           {/* Hero Image Mockup */}
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="absolute inset-0 bg-gradient-to-tr from-blue-100 to-cyan-50 rounded-[3rem] transform rotate-3 scale-105 -z-10"></div>
-            <img 
-              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1000&auto=format&fit=crop" 
-              alt="Painéis solares e tecnologia" 
-              className="rounded-[3rem] shadow-2xl border-4 border-white object-cover aspect-[4/3] w-full"
+            <Image
+              src="https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=1000&auto=format&fit=crop"
+              alt="Painéis solares e tecnologia"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="rounded-[3rem] shadow-2xl border-4 border-white object-cover"
             />
             {/* Elemento flutuante na imagem */}
             <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-3xl shadow-xl border border-slate-100 animate-bounce-slow">
@@ -78,10 +81,12 @@ export default function LandingPageVisual() {
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
           <div className="order-2 lg:order-1 relative">
              <div className="absolute inset-0 bg-slate-100 rounded-[3rem] transform -rotate-3 scale-105 -z-10"></div>
-             <img 
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" 
-              alt="Dashboard de cálculos" 
-              className="rounded-[3rem] shadow-xl border-4 border-white object-cover aspect-square w-full"
+             <Image
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop"
+              alt="Dashboard de cálculos"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="rounded-[3rem] shadow-xl border-4 border-white object-cover"
             />
           </div>
           <div className="order-1 lg:order-2 space-y-6">
@@ -124,10 +129,12 @@ export default function LandingPageVisual() {
           </div>
           <div className="relative">
              <div className="absolute inset-0 bg-amber-100 rounded-[3rem] transform rotate-3 scale-105 -z-10"></div>
-             <img 
-              src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1000&auto=format&fit=crop" 
-              alt="Proposta em PDF" 
-              className="rounded-[3rem] shadow-xl border-4 border-white object-cover aspect-square w-full"
+             <Image
+              src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1000&auto=format&fit=crop"
+              alt="Proposta em PDF"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="rounded-[3rem] shadow-xl border-4 border-white object-cover"
             />
           </div>
         </div>
