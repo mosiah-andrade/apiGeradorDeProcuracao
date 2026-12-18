@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { Plus, Search, Mail, Phone, MapPin, FilePieChart } from 'lucide-react';
 import { NovoClienteModal } from '../components/NovoClienteModal';
@@ -22,7 +22,7 @@ interface Cliente {
 }
 
 export default function ClientesPage() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -30,10 +30,9 @@ export default function ClientesPage() {
 
   // Estados para gerenciar as visualizações flutuantes e gavetas laterais
   const [clienteSelecionadoFichaId, setClienteSelecionadoFichaId] = useState<string | null>(null);
-  const [clienteParaProposta, setClienteParaProposta] = useState<any | null>(null);
+  const [clienteParaProposta, setClienteParaProposta] = useState<Cliente | null>(null);
 
-  async function fetchClientes() {
-    setLoading(true);
+  const fetchClientes = useCallback(async () => {
     try {
       const { data, error } = await supabase
         .from('clientes')
@@ -47,11 +46,11 @@ export default function ClientesPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [supabase]);
 
   useEffect(() => {
-    fetchClientes();
-  }, []);
+    void fetchClientes();
+  }, [fetchClientes]);
 
   // Filtro avançado unificado buscando por Nome ou E-mail digitado
   const clientesFiltrados = clientes.filter(cliente =>
