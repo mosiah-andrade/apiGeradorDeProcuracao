@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 export default function PrivacidadePage() {
   return (
     <main className=" mx-auto p-8 py-20 bg-slate-50 min-h-screen">
