@@ -6,7 +6,7 @@ on:
       - "API-PHP/**"
       - ".github/workflows/ci-api-php.yml"
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - "API-PHP/**"
       - ".github/workflows/ci-api-php.yml"
