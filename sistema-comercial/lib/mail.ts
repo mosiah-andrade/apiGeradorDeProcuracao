@@ -1,6 +1,14 @@
 import { Resend } from 'resend';
 
-export const resend = new Resend(process.env.RESEND_API_KEY);
+export function getResendClient(): Resend {
+  const apiKey = process.env.RESEND_API_KEY;
+
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY não configurada no ambiente.');
+  }
+
+  return new Resend(apiKey);
+}
 export const sendWelcomeEmail = async (email: string, fullName: string) => {
   const htmlContent = `
     <!DOCTYPE html>
@@ -47,7 +55,7 @@ export const sendWelcomeEmail = async (email: string, fullName: string) => {
   `;
 
   try {
-    const response = await resend.emails.send({
+    const response = await getResendClient().emails.send({
       from: 'Asaweb <noreply@asaweb.tech>',
       to: email,
       subject: '✨ Bem-vindo ao Asaweb!',
