@@ -1,1 +1,7 @@
 config.php
+
+# Arquivos temporarios do Microsoft Word
+~$*.docx
+
+# Logs
+*.log
