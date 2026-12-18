@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from 'react';
 import { X, Calculator, Plus, Trash2 } from 'lucide-react';
-import AnaliseTecnica from '../proposta/nova/AnaliseTecnica';
+import AnaliseTecnica, { type ResultadoAnaliseTecnica } from '../proposta/nova/AnaliseTecnica';
 import { criarProposta } from '@/app/auth/actions';
 
 interface ItemProposta {
@@ -11,8 +11,14 @@ interface ItemProposta {
   valorUnitario: number;
 }
 
+interface ClienteProposta {
+  id: string;
+  nome: string;
+  email?: string | null;
+}
+
 interface ModalGerarPropostaSolarProps {
-  cliente: any | null;
+  cliente: ClienteProposta | null;
   onClose: () => void;
   onSuccess: () => void;
 }
@@ -52,7 +58,7 @@ export function ModalGerarPropostaSolar({ cliente, onClose, onSuccess }: ModalGe
   };
 
   // Preenche automaticamente o Kit com base no cálculo da NASA feito pelo subcomponente
-  const handleCalculoFinalizado = (dados: any) => {
+  const handleCalculoFinalizado = (dados: ResultadoAnaliseTecnica) => {
     setConsumo(dados.calculo.consumo);
     setGeracao(Math.round(dados.calculo.geracaoMensalMedia));
     setPayback(Number(dados.calculo.paybackAnos.toFixed(1)));
