@@ -1,6 +1,6 @@
 import { User, Calculator, GripVertical } from 'lucide-react';
 
-interface ClienteKanban {
+export interface ClienteKanban {
   id: string;
   nome: string;
   email?: string | null;
