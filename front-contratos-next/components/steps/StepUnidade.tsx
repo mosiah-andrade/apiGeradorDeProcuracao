@@ -16,7 +16,7 @@ export default function StepUnidade({ formData, handleChange }: Props) {
           <ComboboxConcessionaria 
             value={formData.concessionaria} 
             onChange={(slug) => {
-              handleChange({ target: { name: 'concessionaria', value: slug } } as any);
+              handleChange({ target: { name: 'concessionaria', value: slug } } as unknown as ChangeEvent<HTMLInputElement>);
             }} 
           />
         </div>
