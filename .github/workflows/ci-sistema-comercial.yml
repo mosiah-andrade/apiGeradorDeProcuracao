@@ -1,0 +1,48 @@
+name: CI - Sistema Comercial
+
+on:
+  pull_request:
+    paths:
+      - "sistema-comercial/**"
+      - ".github/workflows/ci-sistema-comercial.yml"
+  push:
+    branches: [main]
+    paths:
+      - "sistema-comercial/**"
+      - ".github/workflows/ci-sistema-comercial.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-sistema-comercial-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sistema-comercial
+
+jobs:
+  validate:
+    name: Install, lint and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: sistema-comercial/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npx tsc --noEmit
