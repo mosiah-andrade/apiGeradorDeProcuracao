@@ -57,7 +57,7 @@ export async function login(formData: FormData) {
   redirect('/')
 }
 
-export async function signUp(prevState: any, formData: FormData) {
+export async function signUp(_prevState: unknown, formData: FormData) {
   const supabase = await createClient()
   const email = formData.get('email') as string
   const password = formData.get('password') as string
@@ -501,9 +501,11 @@ export async function createCustomerPortal() {
     });
 
     redirect(session.url);
-  } catch (error: any) {
+  } catch (error: unknown) {
     // SE O ERRO FOR "No such customer", limpamos o ID errado do banco
-    if (error.raw?.code === 'resource_missing' || error.message.includes('No such customer')) {
+    const stripeError = error instanceof Stripe.errors.StripeError ? error : null;
+    const errorMessage = error instanceof Error ? error.message : '';
+    if (stripeError?.code === 'resource_missing' || errorMessage.includes('No such customer')) {
       console.warn("Cliente Stripe não encontrado. Limpando ID inválido do banco.");
       
       await supabase
