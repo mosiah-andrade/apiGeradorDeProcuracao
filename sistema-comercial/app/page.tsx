@@ -18,7 +18,7 @@ export default async function HomePage() {
   inicioMes.setDate(1);
   inicioMes.setHours(0, 0, 0, 0);
 
-  const { data: subscription, error } = await supabase
+  const { data: subscription } = await supabase
   .from('subscriptions')
   .select('status')
   .eq('user_id', user.id)
