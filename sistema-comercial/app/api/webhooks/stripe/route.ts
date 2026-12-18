@@ -36,7 +36,8 @@ export async function POST(req: Request) {
       // 2. Procurar a assinatura (usando await direto para evitar o erro de tipo Response)
       const subscriptionId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
       if (!subscriptionId) throw new Error('Subscription não encontrada na sessão.');
-      const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+      const subscriptionResponse = await stripe.subscriptions.retrieve(subscriptionId);
+      const subscription = subscriptionResponse.data;
 
       // 3. Inserir na tabela de subscrições
       const { error } = await supabaseAdmin.from('subscriptions').upsert({
