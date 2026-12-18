@@ -6,9 +6,10 @@ import { sendWelcomeEmail } from '@/lib/mail'
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 import { gerarPdfProposta } from '@/lib/pdf-generator'
-import { resend } from '@/lib/mail'
+import { getResendClient } from '@/lib/mail'
 import { supabaseAdmin } from '@/lib/supabase/admin';
 import { stripe } from '@/lib/stripe'
+import Stripe from 'stripe'
 
 export async function login(formData: FormData) {
   const supabase = await createClient()
@@ -57,7 +58,7 @@ export async function login(formData: FormData) {
   redirect('/')
 }
 
-export async function signUp(prevState: any, formData: FormData) {
+export async function signUp(_prevState: unknown, formData: FormData) {
   const supabase = await createClient()
   const email = formData.get('email') as string
   const password = formData.get('password') as string
@@ -154,7 +155,7 @@ export async function updatePassword(formData: FormData) {
   redirect('/?message=Senha atualizada com sucesso');
 }
 
-export async function criarProposta(prevState: any, formData: FormData) {
+export async function criarProposta(_prevState: unknown, formData: FormData) {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   
@@ -274,7 +275,7 @@ export async function criarProposta(prevState: any, formData: FormData) {
       console.error('Erro ao anexar proposta no repositório do cliente:', repoError)
     }
 
-    await resend.emails.send({
+    await getResendClient().emails.send({
       from: 'Asaweb <noreply@asaweb.tech>',
       to: recipients,
       replyTo: user.email!,
@@ -328,7 +329,7 @@ export async function reenviarEmailProposta(propostaId: string) {
   const recipients = [user.email].filter(Boolean) as string[];
   if (proposta.cliente_email) recipients.push(proposta.cliente_email);
 
-  await resend.emails.send({
+  await getResendClient().emails.send({
     from: 'Asaweb <noreply@asaweb.tech>',
     to: recipients,
     replyTo: user.email!,
@@ -354,7 +355,7 @@ function renderWhitelabelHTML(cliente: string, consultor?: string) {
   `;
 }
 
-export async function updateProfile(prevState: any, formData: FormData) {
+export async function updateProfile(_prevState: unknown, formData: FormData) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   
@@ -501,9 +502,11 @@ export async function createCustomerPortal() {
     });
 
     redirect(session.url);
-  } catch (error: any) {
+  } catch (error: unknown) {
     // SE O ERRO FOR "No such customer", limpamos o ID errado do banco
-    if (error.raw?.code === 'resource_missing' || error.message.includes('No such customer')) {
+    const stripeError = error instanceof Stripe.errors.StripeError ? error : null;
+    const errorMessage = error instanceof Error ? error.message : '';
+    if (stripeError?.code === 'resource_missing' || errorMessage.includes('No such customer')) {
       console.warn("Cliente Stripe não encontrado. Limpando ID inválido do banco.");
       
       await supabase

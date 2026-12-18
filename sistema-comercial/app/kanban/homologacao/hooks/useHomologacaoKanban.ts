@@ -217,7 +217,8 @@ function erroDeColunaPrazoAusente(error: unknown) {
 }
 
 function projetoParaBancoSemPrazoEm(cliente: HomologacaoCard) {
-  const { prazo_em, ...projeto } = projetoParaBanco(cliente);
+  const projeto = projetoParaBanco(cliente);
+  delete (projeto as Partial<typeof projeto>).prazo_em;
   return projeto;
 }
 
@@ -444,7 +445,7 @@ export function useHomologacaoKanban() {
         );
       });
     }
-  }, [clientes]);
+  }, [clientes, supabase]);
 
   async function handleColunaDrop(sourceIndex: number, targetIndex: number) {
     if (sourceIndex === targetIndex) return;

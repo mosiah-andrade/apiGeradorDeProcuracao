@@ -1,15 +1,16 @@
 'use client'
 import { useState, useRef, useCallback } from 'react'
-import Cropper from 'react-easy-crop'
+import Cropper, { type Area } from 'react-easy-crop'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner';
 
 // Função auxiliar para transformar o corte do canvas em uma imagem blob/file
-const getCroppedImg = async (imageSrc: string, pixelCrop: any): Promise<File | null> => {
+const getCroppedImg = async (imageSrc: string, pixelCrop: Area): Promise<File | null> => {
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-    const img = new Image();
+    const img = document.createElement('img');
     img.addEventListener('load', () => resolve(img));
-    img.addEventListener('error', (error) => reject(error));
+    img.addEventListener('error', (event: Event) => reject(event));
     img.src = imageSrc;
   });
 
@@ -59,7 +60,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
   const [imageToCrop, setImageToCrop] = useState<string | null>(null)
   const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
-  const [croppedAreaPixels, setCroppedAreaPixels] = useState(null)
+  const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
 
   // 1. Quando o usuário seleciona um arquivo (pode ser pesado)
   const onFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -82,7 +83,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
   }
 
   // 2. Salva a área que o usuário cortou
-  const onCropComplete = useCallback((_croppedArea: any, _croppedAreaPixels: any) => {
+  const onCropComplete = useCallback((_croppedArea: Area, _croppedAreaPixels: Area) => {
     setCroppedAreaPixels(_croppedAreaPixels)
   }, [])
 
@@ -118,9 +119,9 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
       
       // Fecha o modal de corte
       setImageToCrop(null)
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error)
-      toast.error(`Erro no upload: ${error.message || 'Verifique sua conexão'}`)
+      toast.error(`Erro no upload: ${error instanceof Error ? error.message : 'Verifique sua conexão'}`)
     } finally {
       setUpLoading(false)
     }
@@ -131,7 +132,7 @@ export default function AvatarUpload({ url, onUpload }: AvatarUploadProps) {
       {/* Visualização do Avatar Atual (Sempre Quadrado) */}
       <div className="relative w-24 h-24 bg-slate-100 rounded-3xl overflow-hidden border-2 border-slate-200 shadow-inner flex items-center justify-center">
         {url ? (
-          <img src={url} alt="Avatar" className="w-full h-full object-cover" />
+          <Image src={url} alt="Avatar" width={96} height={96} unoptimized className="w-full h-full object-cover" />
         ) : (
           <span className="text-4xl">👤</span>
         )}

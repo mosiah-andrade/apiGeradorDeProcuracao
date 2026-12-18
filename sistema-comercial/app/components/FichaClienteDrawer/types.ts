@@ -33,7 +33,7 @@ export interface Proposta {
   valor_total: number;
   potencia_kwp: number;
   created_at: string;
-  itens_config?: any[];
+  itens_config?: Array<Record<string, string | number | boolean | null>>;
   consumo_mensal?: number;
   geracao_estimada?: number;
   payback_anos?: number;

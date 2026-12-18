@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Trash2, Plus, Share2 } from 'lucide-react';
+import { Trash2, Plus } from 'lucide-react';
 import { KanbanStatus } from '../types';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 interface Props {
   statusAtualId: string | null;
@@ -8,7 +9,7 @@ interface Props {
   listaStatus: KanbanStatus[];
   modoEdicao: boolean;
   onChangeStatus: (id: string | null) => void;
-  supabase: any;
+  supabase: SupabaseClient;
   onStatusAtualizado: (novaLista: KanbanStatus[]) => void;
 }
 
@@ -32,7 +33,7 @@ export function GerenciadorStatusKanban({ statusAtualId, statusNome, listaStatus
       onStatusAtualizado([...listaStatus, data]);
       onChangeStatus(data.id);
       setNovoStatusNome('');
-    } catch (error) { alert('Erro ao criar status'); }
+    } catch { alert('Erro ao criar status'); }
   };
 
   const handleExcluir = async (id: string, nome: string) => {
@@ -45,7 +46,7 @@ export function GerenciadorStatusKanban({ statusAtualId, statusNome, listaStatus
       await supabase.from('kanban_status').delete().eq('id', id);
       onStatusAtualizado(listaStatus.filter(st => st.id !== id));
       if (statusAtualId === id) onChangeStatus(null);
-    } catch (error) { alert('Erro ao excluir'); }
+    } catch { alert('Erro ao excluir'); }
   };
   
   return (

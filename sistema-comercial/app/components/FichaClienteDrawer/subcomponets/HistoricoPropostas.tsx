@@ -1,9 +1,10 @@
 import { Eye, Download, Mail, Trash2 } from 'lucide-react';
 import { Proposta } from '../types';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
 interface Props {
   propostas: Proposta[];
-  supabase: any;
+  supabase: SupabaseClient;
   onDeleteProposta: (id: string) => void;
 }
 
@@ -32,7 +33,7 @@ export function HistoricoPropostas({ propostas, supabase, onDeleteProposta }: Pr
     try {
       await fetch('/api/proposta/reenviar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ propostaId: prop.id }) });
       alert('E-mail enviado!');
-    } catch (error) { alert('Erro no e-mail.'); }
+    } catch { alert('Erro no e-mail.'); }
   };
 
   const handleDelete = async (id: string) => {
@@ -40,7 +41,7 @@ export function HistoricoPropostas({ propostas, supabase, onDeleteProposta }: Pr
     try {
       await supabase.from('propostas').delete().eq('id', id);
       onDeleteProposta(id);
-    } catch (error) { alert('Erro ao deletar.'); }
+    } catch { alert('Erro ao deletar.'); }
   };
 
   return (

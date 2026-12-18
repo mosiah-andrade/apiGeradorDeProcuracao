@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Bell, CheckCheck, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -14,12 +14,12 @@ interface Notificacao {
 }
 
 export function NotificationBell() {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [aberto, setAberto] = useState(false);
   const [notificacoes, setNotificacoes] = useState<Notificacao[]>([]);
   const [erro, setErro] = useState(false);
 
-  async function carregarNotificacoes() {
+  const carregarNotificacoes = useCallback(async () => {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       const resposta = await fetch("/api/notificacoes", {
@@ -37,16 +37,13 @@ export function NotificationBell() {
       setErro(true);
       setNotificacoes([]);
     }
-  }
+  }, [supabase]);
 
   useEffect(() => {
-    void carregarNotificacoes();
-
+    const inicial = window.setTimeout(() => void carregarNotificacoes(), 0);
     const intervalo = window.setInterval(() => void carregarNotificacoes(), 30_000);
-    return () => window.clearInterval(intervalo);
-    // O log é recarregado ao abrir a aplicação e a cada 30 segundos.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    return () => { window.clearTimeout(inicial); window.clearInterval(intervalo); };
+  }, [carregarNotificacoes]);
 
   async function marcarTodasComoLidas() {
     const naoLidas = notificacoes.filter(notificacao => !notificacao.lida_em);

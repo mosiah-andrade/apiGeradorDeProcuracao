@@ -1,5 +1,6 @@
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect, useTransition, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { ClienteData, KanbanStatus, Proposta } from './types';
 
 function removerStatusDuplicados(statuses: KanbanStatus[]) {
@@ -15,7 +16,7 @@ function removerStatusDuplicados(statuses: KanbanStatus[]) {
 }
 
 export function useDadosCliente(clienteId: string | null, onAtualizado?: () => void, onClose?: () => void) {
-  const supabase = createClient();
+  const supabase: SupabaseClient = useMemo(() => createClient(), []);
   const [isPending, startTransition] = useTransition();
   const [loading, setLoading] = useState(true);
   
@@ -56,7 +57,7 @@ export function useDadosCliente(clienteId: string | null, onAtualizado?: () => v
     }
 
     carregarFicha();
-  }, [clienteId]);
+  }, [clienteId, supabase]);
 
   const handleChangeCliente = (campo: keyof ClienteData, valor: string | null) => {
     if (cliente) setCliente({ ...cliente, [campo]: valor } as ClienteData);
@@ -66,12 +67,14 @@ export function useDadosCliente(clienteId: string | null, onAtualizado?: () => v
     if (!cliente?.nome.trim()) return;
     startTransition(async () => {
       try {
-        const { id, kanban_status, ...dadosAtualizacao } = cliente;
+        const dadosAtualizacao = { ...cliente };
+        delete (dadosAtualizacao as Partial<ClienteData>).id;
+        delete (dadosAtualizacao as Partial<ClienteData>).kanban_status;
         const { error } = await supabase.from('clientes').update(dadosAtualizacao).eq('id', clienteId);
         if (error) throw error;
         if (onAtualizado) onAtualizado();
-      } catch (error: any) {
-        alert('Erro ao atualizar: ' + error.message);
+      } catch (error: unknown) {
+        alert('Erro ao atualizar: ' + (error instanceof Error ? error.message : 'erro desconhecido'));
       }
     });
   };
@@ -85,8 +88,8 @@ export function useDadosCliente(clienteId: string | null, onAtualizado?: () => v
         alert('Cliente removido com sucesso!');
         if (onAtualizado) onAtualizado();
         if (onClose) onClose();
-      } catch (error: any) {
-        alert('Erro ao excluir: ' + error.message);
+      } catch (error: unknown) {
+        alert('Erro ao excluir: ' + (error instanceof Error ? error.message : 'erro desconhecido'));
       }
     });
   };

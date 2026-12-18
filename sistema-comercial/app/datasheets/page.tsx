@@ -17,7 +17,7 @@ export default async function DatasheetsPage() {
   }
 
   // 2. Verificar se o usuário é pagante (status da assinatura ativo ou trialing)
-  const { data: perfil, error: perfilError } = await supabase
+  const { data: perfil } = await supabase
     .from("profiles") // Nome correto da sua tabela
     .select("stripe_subscription_id, role")
     .eq("id", user.id)

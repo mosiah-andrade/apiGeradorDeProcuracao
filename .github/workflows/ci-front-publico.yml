@@ -1,0 +1,34 @@
+name: CI - Front Público
+on:
+  pull_request:
+    paths: ["front-contratos-next/**", ".github/workflows/ci-front-publico.yml"]
+  push:
+    branches: ["**"]
+    paths: ["front-contratos-next/**", ".github/workflows/ci-front-publico.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-front-publico-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: front-contratos-next
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: front-contratos-next/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript
+        run: npx tsc --noEmit
+      - name: Static export build
+        run: npm run build

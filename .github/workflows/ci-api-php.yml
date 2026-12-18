@@ -1,0 +1,33 @@
+name: CI - API PHP
+on:
+  pull_request:
+    paths: ["API-PHP/**", ".github/workflows/ci-api-php.yml"]
+  push:
+    branches: ["**"]
+    paths: ["API-PHP/**", ".github/workflows/ci-api-php.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-api-php-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require API entrypoint
+        run: test -f API-PHP/index.php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+      - name: Validate PHP syntax
+        shell: bash
+        run: |
+          while IFS= read -r file; do php -l "$file"; done < <(find API-PHP -type f -name '*.php' ! -name 'config.example.php' -print)
+      - name: Ensure secrets and temporary files are not tracked
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)config\.php$'; then exit 1; fi
+          if git ls-files | grep -E '(^|/)~\$.*\.docx$'; then exit 1; fi

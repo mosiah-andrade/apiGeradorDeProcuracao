@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { useSearchParams, useRouter, usePathname } from 'next/navigation'
 import { toast } from 'sonner'
 
@@ -9,30 +9,22 @@ export default function ToastHandler() {
   const pathname = usePathname()
   const router = useRouter()
 
-  useEffect(() => {
-    const error = searchParams.get('error')
-    const message = searchParams.get('message')
-
-    if (error) {
-      toast.error(error)
-      // Limpa a URL para não repetir o toast ao recarregar
-      limparUrl()
-    }
-
-    if (message) {
-      toast.success(message)
-      limparUrl()
-    }
-  }, [searchParams])
-
-  const limparUrl = () => {
+  const limparUrl = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString())
     params.delete('error')
     params.delete('message')
-    
     const query = params.toString() ? `?${params.toString()}` : ''
     router.replace(`${pathname}${query}`)
-  }
+  }, [pathname, router, searchParams])
 
-  return null // Componente invisível
+  useEffect(() => {
+    const errorMessage = searchParams.get('error')
+    const successMessage = searchParams.get('message')
+
+    if (errorMessage) toast.error(errorMessage)
+    if (successMessage) toast.success(successMessage)
+    if (errorMessage || successMessage) limparUrl()
+  }, [searchParams, limparUrl])
+
+  return null
 }

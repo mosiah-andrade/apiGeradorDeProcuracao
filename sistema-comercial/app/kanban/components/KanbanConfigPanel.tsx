@@ -1,10 +1,11 @@
 import { Plus } from 'lucide-react';
+import type { KanbanStatus } from '@/app/components/FichaClienteDrawer/types';
 
 interface KanbanConfigPanelProps {
   novoStatusNome: string;
   setNovoStatusNome: (nome: string) => void;
   adicionarColuna: (e: React.FormEvent) => void;
-  colunas: any[]; // Importar StatusColuna[]
+  colunas: KanbanStatus[];
   colunasProtegidas: string[];
   excluirColunaCustomizada: (id: string, nome: string) => void;
 }

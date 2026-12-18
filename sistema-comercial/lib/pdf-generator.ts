@@ -18,7 +18,36 @@ const carregarImagem = async (url: string): Promise<string> => {
   }
 };
 
-export async function gerarPdfProposta(dados: any, perfil?: any) {
+interface ItemPdf {
+  descricao?: string;
+  quantidade?: number;
+  valorUnitario?: number;
+}
+
+interface DadosPdf {
+  id?: string;
+  cliente?: string;
+  itens?: ItemPdf[];
+  geracao_estimada?: number;
+  valor?: number;
+  potencia?: number;
+  payback_anos?: number;
+  consumo_mensal?: number | null;
+  email?: string;
+  phone?: string;
+  avatar_url?: string;
+  company_logo_url?: string;
+}
+
+interface PerfilPdf {
+  company_logo_url?: string | null;
+  avatar_url?: string | null;
+  full_name?: string | null;
+  company_name?: string | null;
+  phone?: string | null;
+}
+
+export async function gerarPdfProposta(dados: DadosPdf, perfil?: PerfilPdf) {
   const doc = new jsPDF();
   const PRIMARY = [30, 58, 138]; 
   const SLATE_600 = [71, 85, 105];
@@ -81,7 +110,7 @@ export async function gerarPdfProposta(dados: any, perfil?: any) {
   const itens = dados.itens || [];
   let totalCalculado = 0;
 
-  itens.forEach((item: any) => {
+  itens.forEach((item) => {
     const subtotal = (item.quantidade || 0) * (item.valorUnitario || 0);
     totalCalculado += subtotal;
     doc.text(item.descricao || '-', 20, y);

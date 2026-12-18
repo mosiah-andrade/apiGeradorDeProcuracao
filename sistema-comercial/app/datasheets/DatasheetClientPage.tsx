@@ -29,9 +29,6 @@ export default function DatasheetClientPage({ initialData }: DatasheetClientPage
 
   // Filtro em tempo real por fabricante ou modelo
   const datasheetsFiltrados = useMemo(() => {
-    // Sempre que o termo de busca mudar, reinicia para a primeira página
-    setPaginaAtual(1);
-
     return initialData.filter((item) => {
       const termo = busca.toLowerCase();
       return (
@@ -104,7 +101,7 @@ export default function DatasheetClientPage({ initialData }: DatasheetClientPage
             type="text"
             placeholder="Buscar por fabricante ou modelo..."
             value={busca}
-            onChange={(e) => setBusca(e.target.value)}
+            onChange={(e) => { setBusca(e.target.value); setPaginaAtual(1); }}
             className="w-full pl-10 pr-4 py-2 bg-blue-50 border border-blue-200 dark:border-blue-800 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
           />
         </div>

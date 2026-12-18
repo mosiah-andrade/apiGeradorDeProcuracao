@@ -1,7 +1,8 @@
 import { KanbanCard } from './KanbanCard';
+import type { ClienteKanban } from './KanbanCard';
 
 interface KanbanOrphanColumnProps {
-  clientes: any[];
+  clientes: ClienteKanban[];
   onCardDrop: (clienteId: string, statusId: string | null) => void;
   onCardClick: (clienteId: string) => void;
 }

@@ -95,11 +95,14 @@ export function HomologacaoKanban({ projetoParaAbrirId }: { projetoParaAbrirId?:
   useEffect(() => {
     if (!projetoParaAbrirId) return;
 
-    const projeto = clientes.find(cliente => cliente.id === projetoParaAbrirId);
-    if (!projeto) return;
+    const sincronizarProjeto = window.setTimeout(() => {
+      const projeto = clientes.find(cliente => cliente.id === projetoParaAbrirId);
+      if (!projeto) return;
+      setIntegradorAtivoId(projeto.integradorId);
+      setClienteSelecionadoId(projeto.id);
+    }, 0);
 
-    setIntegradorAtivoId(projeto.integradorId);
-    setClienteSelecionadoId(projeto.id);
+    return () => window.clearTimeout(sincronizarProjeto);
   }, [clientes, projetoParaAbrirId]);
 
   if (carregandoHomologacao) {

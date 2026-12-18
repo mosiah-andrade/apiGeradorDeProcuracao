@@ -1,15 +1,16 @@
 import { useState } from 'react';
 import { Check, Move, Plus, X } from 'lucide-react';
-import { KanbanCard } from './KanbanCard';
+import { KanbanCard, type ClienteKanban } from './KanbanCard';
+import type { KanbanStatus } from '@/app/components/FichaClienteDrawer/types';
 
 interface KanbanColumnProps {
-  coluna: any;
+  coluna: KanbanStatus;
   index: number;
-  clientes: any[];
+  clientes: ClienteKanban[];
   onColumnDrop: (sourceIndex: number, targetIndex: number) => void;
   onCardDrop: (clienteId: string, statusId: string | null) => void;
   onCardClick: (clienteId: string) => void;
-  onPropostaClick: (cliente: any) => void;
+  onPropostaClick: (cliente: ClienteKanban) => void;
   onCreateCard?: (nome: string, statusId: string) => Promise<boolean>;
 }
 

@@ -1,13 +1,50 @@
 'use client'
 
-import { createCustomerPortal, updateProfile } from '@/app/auth/actions'
+import { updateProfile } from '@/app/auth/actions'
 import { useActionState, useState, useEffect } from 'react'
 import AvatarUpload from '@/app/components/AvatarUpload'
+import Image from 'next/image'
 import { toast } from 'sonner'
-import Link from 'next/link'
-import { Settings, User, Building2, CreditCard, ExternalLink, ShieldCheck } from 'lucide-react'
 
-export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
+import { Settings, User, Building2, ExternalLink, type LucideIcon } from 'lucide-react'
+
+interface PerfilInicial {
+  avatar_url?: string | null;
+  company_logo_url?: string | null;
+  full_name?: string | null;
+  company_name?: string | null;
+  phone?: string | null;
+  website?: string | null;
+}
+
+interface ProfileFieldProps {
+  label: string;
+  value?: string | null;
+  name: string;
+  placeholder: string;
+  icon: LucideIcon;
+  isEditing: boolean;
+}
+
+function ProfileField({ label, value, name, placeholder, icon: Icon, isEditing }: ProfileFieldProps) {
+  return (
+    <div className="space-y-2">
+      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1 flex items-center gap-2">
+        <Icon size={12} className="text-slate-300" />
+        {label}
+      </label>
+      {isEditing ? (
+        <input name={name} key={value ?? name} defaultValue={value ?? ''} className="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-white text-slate-700 shadow-sm" placeholder={placeholder} />
+      ) : (
+        <div className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 border border-slate-100 text-slate-700 font-medium group-hover:bg-slate-50 transition-colors">
+          {value || <span className="text-slate-300 italic font-normal text-sm">Não informado</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function PerfilPage({ perfilInicial }: { perfilInicial: PerfilInicial | null }) {
   const [avatarUrl, setAvatarUrl] = useState(perfilInicial?.avatar_url || '')
   const [logoUrl, setLogoUrl] = useState(perfilInicial?.company_logo_url || '')
   const [isEditing, setIsEditing] = useState(false)
@@ -16,33 +53,11 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
   useEffect(() => {
     if (state?.success) {
       toast.success('Perfil atualizado com sucesso!');
-      setIsEditing(false);
+      window.setTimeout(() => setIsEditing(false), 0);
     } else if (state?.error) {
       toast.error(state.error);
     }
   }, [state]);
-
-  const ProfileField = ({ label, value, name, placeholder, icon: Icon }: any) => (
-    <div className="space-y-2">
-      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1 flex items-center gap-2">
-        <Icon size={12} className="text-slate-300" />
-        {label}
-      </label>
-      {isEditing ? (
-        <input 
-          name={name} 
-          key={value}
-          defaultValue={value} 
-          className="w-full px-4 py-3 rounded-2xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all bg-white text-slate-700 shadow-sm"
-          placeholder={placeholder}
-        />
-      ) : (
-        <div className="w-full px-4 py-3 rounded-2xl bg-slate-50/50 border border-slate-100 text-slate-700 font-medium group-hover:bg-slate-50 transition-colors">
-          {value || <span className="text-slate-300 italic font-normal text-sm">Não informado</span>}
-        </div>
-      )}
-    </div>
-  )
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
@@ -81,8 +96,8 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
                      {isEditing ? (
                         <AvatarUpload url={avatarUrl} onUpload={setAvatarUrl} />
                      ) : (
-                        <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center">
-                            {avatarUrl ? <img src={avatarUrl} className="w-full h-full object-cover" /> : <User size={30} className="text-slate-300" />}
+                        <div className="relative w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center">
+                            {avatarUrl ? <Image src={avatarUrl} alt="Avatar do perfil" fill sizes="80px" unoptimized className="object-cover" /> : <User size={30} className="text-slate-300" />}
                         </div>
                      )}
                   </div>
@@ -92,7 +107,7 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
                         <AvatarUpload url={logoUrl} onUpload={setLogoUrl} />
                      ) : (
                         <div className="w-20 h-20 rounded-3xl overflow-hidden border-2 border-white shadow-md bg-slate-100 flex items-center justify-center p-3">
-                            {logoUrl ? <img src={logoUrl} className="w-full h-full object-contain" /> : <Building2 size={30} className="text-slate-300" />}
+                            {logoUrl ? <Image src={logoUrl} alt="Logo da empresa" fill sizes="80px" unoptimized className="object-contain" /> : <Building2 size={30} className="text-slate-300" />}
                         </div>
                      )}
                   </div>
@@ -102,10 +117,10 @@ export default function PerfilPage({ perfilInicial }: { perfilInicial: any }) {
 
             {/* Seção de Campos */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-              <ProfileField label="Nome Completo" value={perfilInicial?.full_name} name="full_name" placeholder="Seu Nome" icon={User} />
-              <ProfileField label="Nome da Empresa" value={perfilInicial?.company_name} name="company_name" placeholder="Empresa Solar" icon={Building2} />
-              <ProfileField label="WhatsApp" value={perfilInicial?.phone} name="phone" placeholder="(00) 00000-0000" icon={Settings} />
-              <ProfileField label="Website" value={perfilInicial?.website} name="website" placeholder="www.seusite.com.br" icon={ExternalLink} />
+              <ProfileField label="Nome Completo" value={perfilInicial?.full_name} name="full_name" placeholder="Seu Nome" icon={User} isEditing={isEditing} />
+              <ProfileField label="Nome da Empresa" value={perfilInicial?.company_name} name="company_name" placeholder="Empresa Solar" icon={Building2} isEditing={isEditing} />
+              <ProfileField label="WhatsApp" value={perfilInicial?.phone} name="phone" placeholder="(00) 00000-0000" icon={Settings} isEditing={isEditing} />
+              <ProfileField label="Website" value={perfilInicial?.website} name="website" placeholder="www.seusite.com.br" icon={ExternalLink} isEditing={isEditing} />
             </div>
 
             {isEditing && (

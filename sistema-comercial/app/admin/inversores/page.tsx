@@ -104,10 +104,6 @@ export default function AdminInversoresPage() {
   }, [router, supabase]);
 
   // Sempre que a busca mudar, volta para a primeira página para evitar bugs visuais
-  useEffect(() => {
-    setPaginaAtual(1);
-  }, [busca]);
-
   async function carregarInversores() {
     setCarregandoLista(true);
     const { data, error } = await supabase
@@ -181,8 +177,8 @@ export default function AdminInversoresPage() {
       setArquivo(null);
       
       await carregarInversores();
-    } catch (error: any) {
-      alert(`Erro: ${error.message}`);
+    } catch (error: unknown) {
+      alert(`Erro: ${error instanceof Error ? error.message : 'Falha ao cadastrar inversor'}`);
     } finally {
       setEnviando(false);
     }
@@ -211,8 +207,8 @@ export default function AdminInversoresPage() {
         link.click();
         document.body.removeChild(link);
       }
-    } catch (err: any) {
-      alert(`Erro ao obter o arquivo: ${err.message}`);
+    } catch (err: unknown) {
+      alert(`Erro ao obter o arquivo: ${err instanceof Error ? err.message : 'Falha ao obter o arquivo'}`);
     } finally {
       setBaixandoId(null);
     }
@@ -346,7 +342,7 @@ export default function AdminInversoresPage() {
                   type="text" 
                   placeholder="Buscar modelo, marca ou tag..."
                   value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
+                  onChange={(e) => { setBusca(e.target.value); setPaginaAtual(1); }}
                   className="w-full text-xs pl-9 pr-3 py-2 border rounded-lg bg-slate-50 outline-none focus:ring-2 focus:ring-slate-200 transition"
                 />
               </div>
