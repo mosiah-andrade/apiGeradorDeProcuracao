@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { FileUp, Eye, Loader2 } from 'lucide-react';
 
@@ -8,18 +8,13 @@ type CampoConfig = { id: string; nome: string; tipo: string; obrigatorio: boolea
 type ArquivoCliente = { id: string; campo_id: string; caminho_storage: string; nome_arquivo: string; };
 
 export function RepositorioCliente({ clienteId }: { clienteId: string }) {
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const [campos, setCampos] = useState<CampoConfig[]>([]);
   const [arquivos, setArquivos] = useState<ArquivoCliente[]>([]);
   const [uploadingId, setUploadingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    carregarRepositorio();
-  }, [clienteId]);
-
-  async function carregarRepositorio() {
-    setLoading(true);
+  const carregarRepositorio = useCallback(async () => {
     // 1. Busca as regras globais
     const { data: configCampos } = await supabase
       .from('config_campos_repositorio')
@@ -33,10 +28,14 @@ export function RepositorioCliente({ clienteId }: { clienteId: string }) {
       .select('*')
       .eq('cliente_id', clienteId);
 
-    if (configCampos) setCampos(configCampos);
-    if (arquivosEnviados) setArquivos(arquivosEnviados);
+    if (configCampos) setCampos(configCampos as CampoConfig[]);
+    if (arquivosEnviados) setArquivos(arquivosEnviados as ArquivoCliente[]);
     setLoading(false);
-  }
+  }, [clienteId, supabase]);
+
+  useEffect(() => {
+    void carregarRepositorio();
+  }, [carregarRepositorio]);
 
   async function handleUpload(event: React.ChangeEvent<HTMLInputElement>, campoId: string) {
     try {
@@ -45,7 +44,7 @@ export function RepositorioCliente({ clienteId }: { clienteId: string }) {
       
       const file = event.target.files[0];
       const fileExt = file.name.split('.').pop();
-      const caminhoStorage = `${clienteId}/${campoId}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+      const caminhoStorage = `${clienteId}/${campoId}-${crypto.randomUUID()}.${fileExt}`;
 
       // Upload pro bucket privado
       const { error: uploadError } = await supabase.storage
