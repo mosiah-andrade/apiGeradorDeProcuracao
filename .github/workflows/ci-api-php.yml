@@ -1,0 +1,69 @@
+name: CI - API PHP
+
+on:
+  pull_request:
+    paths:
+      - "API-PHP/**"
+      - ".github/workflows/ci-api-php.yml"
+  push:
+    branches: [main]
+    paths:
+      - "API-PHP/**"
+      - ".github/workflows/ci-api-php.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-api-php-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php-lint:
+    name: PHP syntax and secret-file checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check PHP source exists
+        id: php
+        shell: bash
+        run: |
+          files="$(find API-PHP -type f -name '*.php' ! -name 'config.example.php' -print)"
+          if [ -z "$files" ]; then
+            echo "::warning::No PHP source files are tracked in API-PHP yet. Restore the sanitized API files to enable syntax checks."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            printf '%s\n' "$files"
+          fi
+
+      - name: Set up PHP
+        if: steps.php.outputs.found == 'true'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Validate PHP syntax
+        if: steps.php.outputs.found == 'true'
+        shell: bash
+        run: |
+          while IFS= read -r file; do
+            php -l "$file"
+          done < <(find API-PHP -type f -name '*.php' ! -name 'config.example.php' -print)
+
+      - name: Ensure secrets and Word temp files are not tracked
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)config\.php$'; then
+            echo "::error::A config.php file is tracked. Remove it from Git and rotate any exposed credentials."
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)~\$.*\.docx$'; then
+            echo "::error::Temporary Microsoft Word lock files are tracked."
+            exit 1
+          fi
+          echo "No tracked config.php or Word lock files found."
