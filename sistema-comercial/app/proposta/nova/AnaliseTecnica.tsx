@@ -2,8 +2,25 @@
 
 import React, { useState } from 'react';
 
+export interface ResultadoAnaliseTecnica {
+  calculo: {
+    potenciaSistema: number;
+    qtdPaineis: number;
+    custoEstimado: number;
+    paybackAnos: number;
+    consumo: number;
+    geracaoMensalMedia: number;
+    hspAnual: number;
+    prUtilizado: number;
+    custoFioB: number;
+    economiaMensal: number;
+    percentualFioB: number;
+  };
+  grafico: Array<{ name: string; hsp: string; producao: number }>;
+}
+
 interface AnaliseTecnicaProps {
-  onCalcular: (dados: any) => void;
+  onCalcular: (dados: ResultadoAnaliseTecnica) => void;
 }
 
 export default function AnaliseTecnica({ onCalcular }: AnaliseTecnicaProps) {
@@ -66,7 +83,7 @@ export default function AnaliseTecnica({ onCalcular }: AnaliseTecnicaProps) {
 
       // Dimensionamento
       const potenciaNecessaria = hspAnual > 0 ? consumoInformado / (hspAnual * 30 * PR) : 0;
-      let qtdPaineis = qtdManual > 0 ? qtdManual : Math.max(1, Math.ceil((potenciaNecessaria * 1000) / pPainel));
+      const qtdPaineis = qtdManual > 0 ? qtdManual : Math.max(1, Math.ceil((potenciaNecessaria * 1000) / pPainel));
       const potenciaRealInstalada = (qtdPaineis * pPainel) / 1000;
 
       // Geração Mensal Estimada (Média)
@@ -142,8 +159,8 @@ export default function AnaliseTecnica({ onCalcular }: AnaliseTecnicaProps) {
         grafico: mesesTratados
       });
 
-    } catch (err: any) {
-      setError(err?.message || 'Erro ao processar dados.');
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Erro ao processar dados.');
     } finally {
       setLoading(false);
     }
