@@ -32,6 +32,11 @@ interface DadosPdf {
   valor?: number;
   potencia?: number;
   payback_anos?: number;
+  consumo_mensal?: number | null;
+  email?: string;
+  phone?: string;
+  avatar_url?: string;
+  company_logo_url?: string;
 }
 
 interface PerfilPdf {
