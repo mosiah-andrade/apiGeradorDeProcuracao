@@ -34,7 +34,8 @@ export function RepositorioCliente({ clienteId }: { clienteId: string }) {
   }, [clienteId, supabase]);
 
   useEffect(() => {
-    void carregarRepositorio();
+    const inicial = window.setTimeout(() => void carregarRepositorio(), 0);
+    return () => window.clearTimeout(inicial);
   }, [carregarRepositorio]);
 
   async function handleUpload(event: React.ChangeEvent<HTMLInputElement>, campoId: string) {
