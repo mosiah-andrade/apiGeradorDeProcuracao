@@ -12,7 +12,7 @@ interface ItemProposta {
 }
 
 interface ClienteProposta {
-  id: string;
+  id?: string;
   nome: string;
   email?: string | null;
 }
