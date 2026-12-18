@@ -2,7 +2,7 @@
 
 import { criarProposta } from '@/app/auth/actions'
 import { useActionState, useState, useEffect } from 'react'
-import AnaliseTecnica from './AnaliseTecnica'
+import AnaliseTecnica, { type ResultadoAnaliseTecnica } from './AnaliseTecnica'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import ContadorPropostas from '@/app/components/ContadorPropostas'
@@ -45,7 +45,7 @@ export default function NovaPropostaPage({ isPro = false, propostasNoMes = 0 }: 
     return parseFloat(apenasNumeros) / 100;
   };
 
-  const handleCalculoFinalizado = (dados: any) => {
+  const handleCalculoFinalizado = (dados: ResultadoAnaliseTecnica) => {
     setConsumo(dados.calculo.consumo)
     setGeracao(Math.round(dados.calculo.geracaoMensalMedia))
     setPayback(Number(dados.calculo.paybackAnos.toFixed(1)))
