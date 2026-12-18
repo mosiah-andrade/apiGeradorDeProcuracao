@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
-import { X, Calculator, Plus, Trash2 } from 'lucide-react';
+import { useState, useTransition } from 'react';
+import { X, Calculator, Trash2 } from 'lucide-react';
 import AnaliseTecnica, { type ResultadoAnaliseTecnica } from '../proposta/nova/AnaliseTecnica';
 import { criarProposta } from '@/app/auth/actions';
 
@@ -31,16 +31,10 @@ export function ModalGerarPropostaSolar({ cliente, onClose, onSuccess }: ModalGe
   const [geracao, setGeracao] = useState(0);
   const [payback, setPayback] = useState(0);
   const [potencia, setPotencia] = useState(0);
-  const [clienteEmail, setClienteEmail] = useState(cliente?.email || '');
+  const [clienteEmail, setClienteEmail] = useState('');
   const [itens, setItens] = useState<ItemProposta[]>([
     { descricao: 'Kit Solar Fotovoltaico Profissional', quantidade: 1, valorUnitario: 0 }
   ]);
-
-  useEffect(() => {
-    if (cliente?.email) {
-      setClienteEmail(cliente.email);
-    }
-  }, [cliente?.email]);
 
   if (!cliente) return null;
 
@@ -144,7 +138,7 @@ export function ModalGerarPropostaSolar({ cliente, onClose, onSuccess }: ModalGe
               <input 
                 type="email"
                 placeholder="cliente@email.com"
-                value={clienteEmail}
+                value={clienteEmail || cliente.email || ''}
                 onChange={(e) => setClienteEmail(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none transition-all placeholder:text-slate-300 text-sm"
               />
