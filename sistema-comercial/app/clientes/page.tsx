@@ -49,7 +49,8 @@ export default function ClientesPage() {
   }, [supabase]);
 
   useEffect(() => {
-    void fetchClientes();
+    const initialLoad = window.setTimeout(() => void fetchClientes(), 0);
+    return () => window.clearTimeout(initialLoad);
   }, [fetchClientes]);
 
   // Filtro avançado unificado buscando por Nome ou E-mail digitado
