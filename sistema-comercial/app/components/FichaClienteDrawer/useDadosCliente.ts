@@ -1,5 +1,6 @@
 import { useState, useEffect, useTransition } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { ClienteData, KanbanStatus, Proposta } from './types';
 
 function removerStatusDuplicados(statuses: KanbanStatus[]) {
@@ -15,7 +16,7 @@ function removerStatusDuplicados(statuses: KanbanStatus[]) {
 }
 
 export function useDadosCliente(clienteId: string | null, onAtualizado?: () => void, onClose?: () => void) {
-  const supabase = createClient();
+  const supabase: SupabaseClient = createClient();
   const [isPending, startTransition] = useTransition();
   const [loading, setLoading] = useState(true);
   
@@ -66,12 +67,12 @@ export function useDadosCliente(clienteId: string | null, onAtualizado?: () => v
     if (!cliente?.nome.trim()) return;
     startTransition(async () => {
       try {
-        const { id, kanban_status, ...dadosAtualizacao } = cliente;
+        const { id: _id, kanban_status: _kanbanStatus, ...dadosAtualizacao } = cliente;
         const { error } = await supabase.from('clientes').update(dadosAtualizacao).eq('id', clienteId);
         if (error) throw error;
         if (onAtualizado) onAtualizado();
-      } catch (error: any) {
-        alert('Erro ao atualizar: ' + error.message);
+      } catch (error: unknown) {
+        alert('Erro ao atualizar: ' + (error instanceof Error ? error.message : 'erro desconhecido'));
       }
     });
   };
@@ -85,8 +86,8 @@ export function useDadosCliente(clienteId: string | null, onAtualizado?: () => v
         alert('Cliente removido com sucesso!');
         if (onAtualizado) onAtualizado();
         if (onClose) onClose();
-      } catch (error: any) {
-        alert('Erro ao excluir: ' + error.message);
+      } catch (error: unknown) {
+        alert('Erro ao excluir: ' + (error instanceof Error ? error.message : 'erro desconhecido'));
       }
     });
   };
