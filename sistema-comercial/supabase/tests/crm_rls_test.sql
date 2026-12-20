@@ -134,6 +134,7 @@ SELECT throws_ok(
     )
   $$,
   '42501',
+  NULL,
   'usuário A não cria atividade vinculada a cliente do usuário B'
 );
 
@@ -156,6 +157,7 @@ SELECT throws_ok(
     WHERE id = 'aaaaaaaa-3333-4333-8333-aaaaaaaaaaaa'
   $$,
   '42501',
+  NULL,
   'usuário A não transfere sua atividade para cliente do usuário B'
 );
 
