@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import LeadQualification from '@/app/components/LeadQualification';
-import { SiteFooter } from '@/app/components/LandingShared';
 import { PropostaPreview } from '@/app/components/LandingShowcases';
 
 export const metadata: Metadata = {
