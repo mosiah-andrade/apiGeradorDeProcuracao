@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 
 export function SiteNav({ light = true }: { light?: boolean }) {
   return (
@@ -40,11 +39,11 @@ export function ActionLinks({ secondary = true }: { secondary?: boolean }) {
   );
 }
 
-export function PreviewNotice({ children = 'Prévia ilustrativa · dados fictícios' }: { children?: React.ReactNode }) {
+export function PreviewNotice({ children = 'Prévia ilustrativa · dados fictícios' }: { children?: ReactNode }) {
   return <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{children}</div>;
 }
 
-export function BrowserFrame({ children, title = 'app.asaweb.tech' }: { children: React.ReactNode; title?: string }) {
+export function BrowserFrame({ children, title = 'app.asaweb.tech' }: { children: ReactNode; title?: string }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_-30px_rgba(15,23,42,.35)]">
       <div className="flex h-10 items-center gap-2 border-b border-slate-200 bg-slate-50 px-4">
