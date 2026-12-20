@@ -3,7 +3,7 @@
 
 BEGIN;
 
-SELECT plan(12);
+SELECT plan(13);
 
 -- Confirma que a tabela está protegida e não expõe SELECT para anon.
 SELECT ok(
