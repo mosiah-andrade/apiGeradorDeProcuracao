@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import LeadQualification from '@/app/components/LeadQualification';
 import { ActionLinks, Eyebrow, SiteFooter, SiteNav } from '@/app/components/LandingShared';
 import { DimensionamentoPreview } from '@/app/components/LandingShowcases';
 
@@ -16,6 +17,7 @@ export default function Page() {
     </section>
     <section className="border-y border-amber-100 bg-white px-5 py-16 sm:px-8"><div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3"><article><p className="text-sm font-bold text-amber-700">01 / LOCALIZAÇÃO</p><h2 className="mt-3 text-xl font-extrabold">Comece pelo CEP</h2><p className="mt-2 text-sm leading-6 text-slate-600">Informe a localização da instalação para consultar os dados de irradiação utilizados na análise.</p></article><article><p className="text-sm font-bold text-amber-700">02 / CONSUMO</p><h2 className="mt-3 text-xl font-extrabold">Considere a conta de energia</h2><p className="mt-2 text-sm leading-6 text-slate-600">Use o consumo mensal e a potência dos módulos para orientar o dimensionamento fotovoltaico.</p></article><article><p className="text-sm font-bold text-amber-700">03 / RESULTADO</p><h2 className="mt-3 text-xl font-extrabold">Leve os números à proposta</h2><p className="mt-2 text-sm leading-6 text-slate-600">Consulte potência, geração estimada, custo e payback calculados para compor o orçamento.</p></article></div></section>
     <section className="mx-auto max-w-5xl px-5 py-20 text-center"><Eyebrow>Mais clareza na etapa técnica</Eyebrow><h2 className="mx-auto max-w-3xl text-3xl font-black sm:text-4xl">Um ponto de partida mais organizado para cada orçamento solar.</h2><p className="mx-auto mt-4 max-w-2xl leading-7 text-slate-600">Faça a análise, revise os resultados e avance para a composição da proposta dentro do mesmo fluxo.</p><div className="justify-center"><ActionLinks secondary={false} /></div></section>
+    <LeadQualification />
     <SiteFooter />
   </main>;
 }
