@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import LeadQualification from '@/app/components/LeadQualification';
 import { SiteFooter } from '@/app/components/LandingShared';
 import { PropostaPreview } from '@/app/components/LandingShowcases';
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 const photo = {
   hero: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1500&q=85',
-  manual: 'https://images.unsplash.com/photo-1455390582262-044cdayf2?auto=format&fit=crop&w=1100&q=85',
+  manual: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=85',
   team: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1100&q=85',
   solar: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1500&q=85',
 };
@@ -44,7 +45,7 @@ const faqs = [
   ['Como funciona para conhecer a plataforma?', 'Preencha o formulário desta página. Suas respostas serão organizadas em uma mensagem para o nosso atendimento pelo WhatsApp.'],
 ];
 
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return <p className={`mb-4 text-[10px] font-black uppercase tracking-[.2em] ${dark ? 'text-amber-300' : 'text-emerald-800'}`}>{children}</p>;
 }
 
