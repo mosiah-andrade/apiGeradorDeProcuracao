@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LeadQualification from '@/app/components/LeadQualification';
-import { SiteFooter } from '@/app/components/LandingShared';
+
 import { DimensionamentoPreview } from '@/app/components/LandingShowcases';
 
 export const metadata: Metadata = {
@@ -129,7 +129,15 @@ export default function Page() {
       </section>
 
       <LeadQualification variant="light" />
-      <SiteFooter />
+      <footer className="bg-[#06271f] px-5 py-10 text-white sm:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 border-b border-white/15 pb-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div><a href="#topo" className="text-xl font-black">asa<span className="text-amber-400">web</span> <span className="text-[9px] uppercase tracking-widest text-emerald-200">Solar</span></a><p className="mt-3 max-w-xs text-[11px] leading-5 text-emerald-50/65">Plataforma de gestão e dimensionamento para empresas integradoras de energia solar fotovoltaica no Brasil.</p></div>
+          <div><p className="text-[10px] font-black uppercase tracking-wider text-amber-300">Navegação</p><div className="mt-3 grid gap-2 text-[11px] text-emerald-50/75"><a href="#topo">Início</a><a href="/lp2">Propostas</a><a href="#demonstracao">Simulador</a><a href="/lp3">Carteira</a><a href="#faq">Perguntas frequentes</a></div></div>
+          <div><p className="text-[10px] font-black uppercase tracking-wider text-amber-300">Conheça a plataforma</p><p className="mt-3 text-[11px] leading-5 text-emerald-50/75">Veja como organizar o diagnóstico técnico e transformar dados de consumo em uma conversa comercial mais clara.</p><a href="#qualificacao" className="mt-3 inline-flex rounded-md bg-amber-400 px-3 py-2 text-[10px] font-extrabold text-[#102b25]">Solicitar demonstração ↗</a></div>
+          <div><p className="text-[10px] font-black uppercase tracking-wider text-amber-300">Atendimento</p><a href="https://wa.me/5581982925376" className="mt-3 block text-sm font-bold text-white">(81) 98292-5376</a><p className="mt-2 text-[10px] text-emerald-50/60">Fale com a equipe Asaweb pelo WhatsApp.</p></div>
+        </div>
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 pt-5 text-[9px] text-emerald-50/45"><span>© {new Date().getFullYear()} Asaweb Tech. Todos os direitos reservados.</span><span>Plataforma de gestão para integradores de energia solar.</span></div>
+      </footer>
     </main>
   );
 }
