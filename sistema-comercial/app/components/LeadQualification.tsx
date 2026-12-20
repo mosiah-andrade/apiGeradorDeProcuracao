@@ -27,7 +27,7 @@ export default function LeadQualification({ variant = 'dark' }: { variant?: 'dar
       `Principal necessidade: ${pain}`,
       '',
       'Quero entender como a Asaweb pode ajudar minha operação solar.'
-    ].join('\\n');
+    ].join('\n');
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.location.assign(url);
   }
