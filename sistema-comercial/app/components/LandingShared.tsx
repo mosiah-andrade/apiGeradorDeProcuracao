@@ -6,12 +6,12 @@ export function SiteNav({ light = true }: { light?: boolean }) {
     <header className={`relative z-20 border-b ${light ? 'border-slate-200 bg-white' : 'border-white/15 bg-slate-950 text-white'}`}>
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/login" className={`text-[25px] font-black tracking-[-.07em] ${light ? 'text-slate-900' : 'text-white'}`}>
-          asa<span className="text-amber-500">web</span><span className="ml-2 text-[10px] font-bold tracking-[.24em] text-slate-400">SOLAR</span>
+          asa<span className="text-amber-500">web</span><span className="ml-2 border-l border-current/20 pl-2 text-[10px] font-black tracking-[.2em] text-emerald-700">ENERGIA SOLAR</span>
         </Link>
         <nav className="flex items-center gap-4 text-sm font-semibold sm:gap-7">
           <Link href="/planos" className={light ? 'text-slate-600 hover:text-slate-950' : 'text-slate-300 hover:text-white'}>Planos</Link>
           <Link href="/login" className={light ? 'text-slate-600 hover:text-slate-950' : 'text-slate-300 hover:text-white'}>Entrar</Link>
-          <Link href="/register" className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-400">Começar agora</Link>
+          <a href="#qualificacao" className="rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 transition hover:bg-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-200">Falar com especialista</a>
         </nav>
       </div>
     </header>
@@ -33,7 +33,7 @@ export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?
 export function ActionLinks({ secondary = true }: { secondary?: boolean }) {
   return (
     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-      <Link href="/register" className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3.5 font-extrabold text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-amber-400">Começar agora <span className="ml-3">→</span></Link>
+      <a href="#qualificacao" className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-6 py-3.5 font-extrabold text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-amber-400 focus:outline-none focus:ring-4 focus:ring-amber-200">Quero conhecer a Asaweb <span className="ml-3">→</span></a>
       {secondary && <Link href="/planos" className="inline-flex items-center justify-center rounded-xl border border-slate-300 px-6 py-3.5 font-bold text-slate-700 transition hover:bg-slate-50">Ver planos</Link>}
     </div>
   );
