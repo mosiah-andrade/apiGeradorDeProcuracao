@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import Link from 'next/link';
 
 export function SiteNav({ light = true }: { light?: boolean }) {
   return (
@@ -25,7 +27,7 @@ export function SiteFooter() {
   );
 }
 
-export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return <p className={`mb-4 text-xs font-extrabold uppercase tracking-[.2em] ${dark ? 'text-amber-300' : 'text-amber-700'}`}>{children}</p>;
 }
 
