@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LeadQualification from '@/app/components/LeadQualification';
-import { SiteFooter, SiteNav } from '@/app/components/LandingShared';
+import { SiteFooter } from '@/app/components/LandingShared';
 import { DimensionamentoPreview } from '@/app/components/LandingShowcases';
 
 export const metadata: Metadata = {
@@ -30,8 +30,20 @@ function Photo({ src, alt, className = '' }: { src: string; alt: string; classNa
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#f5f7f4] text-[#102b25]">
-      <SiteNav />
-      <section className="relative isolate min-h-[590px] overflow-hidden bg-[#092c23] text-white lg:min-h-[650px]">
+      <header className="sticky top-0 z-50 border-b border-[#dce4df] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#topo" className="shrink-0 text-xl font-black tracking-tight text-[#102b25]">asa<span className="text-amber-500">web</span><span className="ml-2 text-[9px] font-extrabold uppercase tracking-[.18em] text-emerald-800">Solar</span></a>
+          <nav className="hidden items-center gap-6 text-[11px] font-bold text-slate-600 lg:flex">
+            <a href="#topo" className="hover:text-emerald-800">Dimensionamento</a>
+            <a href="/lp2" className="hover:text-emerald-800">Propostas</a>
+            <a href="#demonstracao" className="hover:text-emerald-800">Simulador</a>
+            <a href="/lp3" className="hover:text-emerald-800">Carteira</a>
+            <a href="#faq" className="hover:text-emerald-800">FAQ</a>
+          </nav>
+          <a href="#qualificacao" className="shrink-0 rounded-md bg-[#0d3b2e] px-4 py-2.5 text-[10px] font-extrabold text-white transition hover:bg-[#14513e]">Solicitar demonstração ↗</a>
+        </div>
+      </header>
+      <section id="topo" className="relative isolate min-h-[590px] overflow-hidden bg-[#092c23] text-white lg:min-h-[650px]">
         <Photo src={photos.hero} alt="Usina solar fotovoltaica em campo aberto" className="absolute inset-0 -z-20 h-full w-full opacity-35" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#06291f]/95 via-[#0a3429]/85 to-[#0a3429]/50" />
         <div className="mx-auto flex min-h-[590px] max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 lg:min-h-[650px]">
@@ -111,7 +123,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:py-24">
+      <section id="faq" className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[.7fr_1.3fr] lg:py-24">
         <div><p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-700">Perguntas frequentes</p><h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">Dúvidas comuns antes de conhecer a plataforma</h2><p className="mt-4 text-sm leading-6 text-slate-600">Respostas diretas sobre escopo, critérios técnicos e como funciona a demonstração com a equipe Asaweb.</p></div>
         <div className="divide-y divide-[#cfd9d3] border-y border-[#cfd9d3]">{faqs.map(([question, answer]) => <details key={question} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-extrabold"><span>{question}</span><span className="text-lg text-emerald-700 transition group-open:rotate-45">＋</span></summary><p className="mt-3 max-w-2xl pr-8 text-xs leading-6 text-slate-600">{answer}</p></details>)}</div>
       </section>
