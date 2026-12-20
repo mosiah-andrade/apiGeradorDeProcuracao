@@ -1,0 +1,3 @@
+# Supabase local diagnostics and schema exports
+/sistema-comercial/supabase-link-debug.txt
+/sistema-comercial/supabase-remote-public.sql

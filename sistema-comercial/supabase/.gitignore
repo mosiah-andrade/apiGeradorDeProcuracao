@@ -1,8 +1,14 @@
 # Supabase
 .branches
 .temp
+.temp*/
 
 # dotenvx
 .env.keys
 .env.local
 .env.*.local
+
+# Local audit queries and temporary checks
+consulta-*.sql
+teste.sql
+verificar-crm.sql
