@@ -74,7 +74,8 @@ export default function ProductDemoAnimation() {
   const canvas=useRef<HTMLCanvasElement>(null);
   const [playing,setPlaying]=useState(true);
   const [muted,setMuted]=useState(true);
-  const [progress,setProgress]=useState(0);\n  const elapsedRef=useRef(0);
+  const [progress,setProgress]=useState(0);
+  const elapsedRef=useRef(0);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     const element=canvas.current;const context=element?.getContext('2d');if(!element||!context)return;
@@ -83,8 +84,8 @@ export default function ProductDemoAnimation() {
     const tick=(now:number)=>{
       if(!playing){paused=now;return;}
       if(paused){start+=now-paused;paused=0;}
-      const seconds=reduced?0:Math.min(LENGTH,(now-start)/1000);
-      render(context,seconds);setProgress(seconds);setReady(true);
+      const seconds=reduced?0:Math.min(LENGTH,elapsedRef.current+(now-start)/1000);
+      elapsedRef.current=seconds;render(context,seconds);setProgress(seconds);setReady(true);
       if(seconds>=LENGTH){setPlaying(false);return;}
       raf=requestAnimationFrame(tick);
     };
