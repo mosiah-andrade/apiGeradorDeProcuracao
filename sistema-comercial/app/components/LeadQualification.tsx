@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 
 const WHATSAPP_NUMBER = '5581982925376';
 
-export default function LeadQualification({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
+export default function LeadQualification({ variant = 'dark', contextLabel = 'dimensionamento fotovoltaico' }: { variant?: 'dark' | 'light'; contextLabel?: string }) {
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
   const [business, setBusiness] = useState('Sou integrador / empresa de energia solar');
@@ -16,7 +16,7 @@ export default function LeadQualification({ variant = 'dark' }: { variant?: 'dar
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const message = [
-      'Olá! Vim pela landing page de dimensionamento fotovoltaico da Asaweb Solar e quero conhecer a plataforma.',
+      `Olá! Vim pela landing page de ${contextLabel} da Asaweb Solar e quero conhecer a plataforma.`,
       '',
       '*Meu perfil:*',
       `Nome: ${name.trim()}`,
@@ -52,32 +52,12 @@ export default function LeadQualification({ variant = 'dark' }: { variant?: 'dar
             <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[10px] font-extrabold uppercase text-emerald-800">2 minutos</span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block text-xs font-bold text-slate-700">Seu nome
-              <input required value={name} onChange={e => setName(e.target.value)} placeholder="Como podemos chamar você?" className={fieldClass} />
-            </label>
-            <label className="block text-xs font-bold text-slate-700">Cidade / Estado
-              <input required value={city} onChange={e => setCity(e.target.value)} placeholder="Ex.: Recife / PE" className={fieldClass} />
-            </label>
-            <label className="block text-xs font-bold text-slate-700 sm:col-span-2">Como você atua no setor solar?
-              <select value={business} onChange={e => setBusiness(e.target.value)} className={fieldClass}>
-                <option>Sou integrador / empresa de energia solar</option><option>Sou vendedor ou representante comercial</option><option>Sou distribuidor / fornecedor fotovoltaico</option><option>Estou começando no mercado solar</option><option>Sou cliente interessado em energia solar</option>
-              </select>
-            </label>
-            <label className="block text-xs font-bold text-slate-700">Tamanho da equipe comercial
-              <select value={team} onChange={e => setTeam(e.target.value)} className={fieldClass}>
-                <option>Trabalho sozinho</option><option>1 a 3 pessoas</option><option>4 a 10 pessoas</option><option>Mais de 10 pessoas</option>
-              </select>
-            </label>
-            <label className="block text-xs font-bold text-slate-700">Oportunidades por mês
-              <select value={volume} onChange={e => setVolume(e.target.value)} className={fieldClass}>
-                <option>Até 20 oportunidades por mês</option><option>21 a 50 oportunidades por mês</option><option>51 a 100 oportunidades por mês</option><option>Mais de 100 oportunidades por mês</option>
-              </select>
-            </label>
-            <label className="block text-xs font-bold text-slate-700 sm:col-span-2">O que mais precisa melhorar hoje?
-              <select value={pain} onChange={e => setPain(e.target.value)} className={fieldClass}>
-                <option>Organizar leads e clientes</option><option>Dimensionar sistemas e montar propostas</option><option>Acompanhar o funil e as negociações</option><option>Não perder retornos e follow-ups</option><option>Ter tudo integrado em um só sistema</option>
-              </select>
-            </label>
+            <label className="block text-xs font-bold text-slate-700">Seu nome<input required value={name} onChange={e => setName(e.target.value)} placeholder="Como podemos chamar você?" className={fieldClass} /></label>
+            <label className="block text-xs font-bold text-slate-700">Cidade / Estado<input required value={city} onChange={e => setCity(e.target.value)} placeholder="Ex.: Recife / PE" className={fieldClass} /></label>
+            <label className="block text-xs font-bold text-slate-700 sm:col-span-2">Como você atua no setor solar?<select value={business} onChange={e => setBusiness(e.target.value)} className={fieldClass}><option>Sou integrador / empresa de energia solar</option><option>Sou vendedor ou representante comercial</option><option>Sou distribuidor / fornecedor fotovoltaico</option><option>Estou começando no mercado solar</option><option>Sou cliente interessado em energia solar</option></select></label>
+            <label className="block text-xs font-bold text-slate-700">Tamanho da equipe comercial<select value={team} onChange={e => setTeam(e.target.value)} className={fieldClass}><option>Trabalho sozinho</option><option>1 a 3 pessoas</option><option>4 a 10 pessoas</option><option>Mais de 10 pessoas</option></select></label>
+            <label className="block text-xs font-bold text-slate-700">Oportunidades por mês<select value={volume} onChange={e => setVolume(e.target.value)} className={fieldClass}><option>Até 20 oportunidades por mês</option><option>21 a 50 oportunidades por mês</option><option>51 a 100 oportunidades por mês</option><option>Mais de 100 oportunidades por mês</option></select></label>
+            <label className="block text-xs font-bold text-slate-700 sm:col-span-2">O que mais precisa melhorar hoje?<select value={pain} onChange={e => setPain(e.target.value)} className={fieldClass}><option>Organizar leads e clientes</option><option>Dimensionar sistemas e montar propostas</option><option>Acompanhar o funil e as negociações</option><option>Não perder retornos e follow-ups</option><option>Ter tudo integrado em um só sistema</option></select></label>
           </div>
           <button type="submit" className="mt-6 flex w-full items-center justify-center gap-3 rounded-md bg-amber-400 px-5 py-4 text-sm font-black text-[#102b25] transition hover:bg-amber-300 focus:outline-none focus:ring-4 focus:ring-amber-100">Enviar dados e falar no WhatsApp <span aria-hidden="true">↗</span></button>
           <p className="mt-3 text-center text-[10px] leading-5 text-slate-500">O WhatsApp será aberto com suas respostas preenchidas para o número (81) 98292-5376. Você revisa e envia a mensagem.</p>
