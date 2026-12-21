@@ -4,15 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 
 const WIDTH = 1920;
 const HEIGHT = 1080;
-const LENGTH = 130;
+const LENGTH = 144;
 
 const scenes = [
-  { from: 0, to: 18, label: 'TECNOLOGIA PARA QUEM MOVE O SOL', title: ['Sua operação solar.', 'Em outro nível.'], copy: 'Uma plataforma para conectar gestão, informação técnica e documentos.', mode: 'brand' },
-  { from: 18, to: 45, label: 'GESTÃO COMERCIAL', title: ['Cada oportunidade', 'tem seu próximo passo.'], copy: 'Organize contatos, acompanhe negociações e enxergue seu funil com clareza.', mode: 'kanban' },
-  { from: 45, to: 66, label: 'INTELIGÊNCIA TÉCNICA', title: ['A informação certa.', 'Na hora certa.'], copy: 'Encontre fichas técnicas e consulte informações dos equipamentos.', mode: 'library' },
-  { from: 66, to: 88, label: 'DOCUMENTAÇÃO', title: ['Menos trabalho repetitivo.', 'Mais agilidade.'], copy: 'Prepare procurações e organize os dados dos processos de homologação.', mode: 'document' },
-  { from: 88, to: 112, label: 'PROPOSTAS COMERCIAIS', title: ['Apresente projetos', 'com profissionalismo.'], copy: 'Transforme dados do projeto em propostas comerciais organizadas.', mode: 'proposal' },
-  { from: 112, to: 130, label: 'ASAweb · ENERGIA SOLAR', title: ['O próximo projeto', 'começa com organização.'], copy: 'Conheça a plataforma Asaweb.', mode: 'brand' },
+  { from: 0, to: 24, label: 'TECNOLOGIA PARA QUEM MOVE O SOL', title: ['Sua operação solar.', 'Em outro nível.'], copy: 'Uma plataforma para conectar gestão, informação técnica e documentos.', mode: 'brand' },
+  { from: 24, to: 48, label: 'GESTÃO COMERCIAL', title: ['Cada oportunidade', 'tem seu próximo passo.'], copy: 'Organize contatos, acompanhe negociações e enxergue seu funil com clareza.', mode: 'kanban' },
+  { from: 48, to: 72, label: 'INTELIGÊNCIA TÉCNICA', title: ['A informação certa.', 'Na hora certa.'], copy: 'Encontre fichas técnicas e consulte informações dos equipamentos.', mode: 'library' },
+  { from: 72, to: 96, label: 'DOCUMENTAÇÃO', title: ['Menos trabalho repetitivo.', 'Mais agilidade.'], copy: 'Prepare procurações e organize os dados dos processos de homologação.', mode: 'document' },
+  { from: 96, to: 120, label: 'PROPOSTAS COMERCIAIS', title: ['Apresente projetos', 'com profissionalismo.'], copy: 'Transforme dados do projeto em propostas comerciais organizadas.', mode: 'proposal' },
+  { from: 120, to: 144, label: 'ASAweb · ENERGIA SOLAR', title: ['O próximo projeto', 'começa com organização.'], copy: 'Conheça a plataforma Asaweb.', mode: 'brand' },
 ];
 
 function rounded(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, color: string) {
@@ -67,7 +67,7 @@ function render(c: CanvasRenderingContext2D, time: number) {
   }
   c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.25)';c.fillRect(130,930,1660,3);c.fillStyle='#f5c76a';c.fillRect(130,930,1660*time/LENGTH,3);
   write(c,'ASAWEB  ·  TECNOLOGIA PARA INTEGRADORES SOLARES',130,980,14,'#c3d8cf',700);
-  write(c,Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+'  /  2:10',1640,980,14,'#c3d8cf',700);
+  write(c,Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+'  /  2:24',1640,980,14,'#c3d8cf',700);
 }
 
 export default function ProductDemoAnimation() {
@@ -79,14 +79,21 @@ export default function ProductDemoAnimation() {
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     const element=canvas.current;const context=element?.getContext('2d');if(!element||!context)return;
-    let raf=0;let start=performance.now();let paused=0;
+    let raf=0;
+    let lastTime=performance.now();
+    let elapsed=elapsedRef.current;
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tick=(now:number)=>{
-      if(!playing){paused=now;return;}
-      if(paused){start+=now-paused;paused=0;}
-      const seconds=reduced?0:Math.min(LENGTH,elapsedRef.current+(now-start)/1000);
-      elapsedRef.current=seconds;render(context,seconds);setProgress(seconds);setReady(true);
-      if(seconds>=LENGTH){setPlaying(false);return;}
+      if(!playing)return;
+      if(reduced){
+        render(context,0);setProgress(0);setReady(true);return;
+      }
+      const delta=Math.min((now-lastTime)/1000,0.1);
+      lastTime=now;
+      elapsed=Math.min(LENGTH,elapsed+delta);
+      elapsedRef.current=elapsed;
+      render(context,elapsed);setProgress(elapsed);setReady(true);
+      if(elapsed>=LENGTH){setPlaying(false);return;}
       raf=requestAnimationFrame(tick);
     };
     raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf);
@@ -105,7 +112,7 @@ export default function ProductDemoAnimation() {
       {!ready&&<div className="absolute inset-0 grid place-items-center text-sm text-white">Preparando o filme institucional…</div>}
     </div>
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0b241e] px-4 py-4 text-white sm:px-6">
-      <div><p className="text-sm font-bold">Asaweb — filme institucional</p><p className="mt-1 text-xs text-emerald-100/60">2 minutos e 10 segundos · ritmo institucional com cenas mais longas</p></div>
+      <div><p className="text-sm font-bold">Asaweb — filme institucional</p><p className="mt-1 text-xs text-emerald-100/60">2 minutos e 24 segundos · ritmo institucional com cenas mais longas</p></div>
       <div className="flex items-center gap-2">
         <button type="button" onClick={()=>{elapsedRef.current=0;setProgress(0);setPlaying(true);}} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">Reiniciar</button>
         <button type="button" onClick={()=>setPlaying(v=>!v)} className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950">{playing?'Pausar':'Reproduzir'}</button>
