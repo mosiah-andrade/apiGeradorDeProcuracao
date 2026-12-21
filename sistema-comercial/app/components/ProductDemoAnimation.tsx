@@ -1,29 +1,117 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const WIDTH = 1920;
+const HEIGHT = 1080;
+const LENGTH = 68;
 
 const scenes = [
-  { title: 'Kanban comercial', subtitle: 'Acompanhe cada oportunidade até o fechamento.', tag: 'GESTÃO DE VENDAS' },
-  { title: 'Biblioteca de datasheets', subtitle: 'Consulte fichas técnicas de equipamentos fotovoltaicos.', tag: 'BASE TÉCNICA' },
-  { title: 'Gerador de procuração', subtitle: 'Prepare documentos para processos de homologação.', tag: 'DOCUMENTAÇÃO' },
-  { title: 'Gerador de propostas comerciais', subtitle: 'Organize os dados do projeto e gere propostas em PDF.', tag: 'VENDAS SOLARES' },
+  { from: 0, to: 9, label: 'TECNOLOGIA PARA QUEM MOVE O SOL', title: ['Sua operação solar.', 'Em outro nível.'], copy: 'Uma plataforma para conectar gestão, informação técnica e documentos.', mode: 'brand' },
+  { from: 9, to: 24, label: 'GESTÃO COMERCIAL', title: ['Cada oportunidade', 'tem seu próximo passo.'], copy: 'Organize contatos, acompanhe negociações e enxergue seu funil com clareza.', mode: 'kanban' },
+  { from: 24, to: 36, label: 'INTELIGÊNCIA TÉCNICA', title: ['A informação certa.', 'Na hora certa.'], copy: 'Encontre fichas técnicas e consulte informações dos equipamentos.', mode: 'library' },
+  { from: 36, to: 49, label: 'DOCUMENTAÇÃO', title: ['Menos trabalho repetitivo.', 'Mais agilidade.'], copy: 'Prepare procurações e organize os dados dos processos de homologação.', mode: 'document' },
+  { from: 49, to: 61, label: 'PROPOSTAS COMERCIAIS', title: ['Apresente projetos', 'com profissionalismo.'], copy: 'Transforme dados do projeto em propostas comerciais organizadas.', mode: 'proposal' },
+  { from: 61, to: 68, label: 'ASAweb · ENERGIA SOLAR', title: ['O próximo projeto', 'começa com organização.'], copy: 'Conheça a plataforma Asaweb.', mode: 'brand' },
 ];
 
-function Kanban() {
- const columns = [{name:'Novo lead',items:['Ana Paula','Rafael Lima']},{name:'Em negociação',items:['Mariana Costa']},{name:'Proposta enviada',items:['João Henrique']},{name:'Fechado',items:['Mercado Boa Vista']}];
- return <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 sm:gap-3 sm:p-5">{columns.map((c,i)=><div key={c.name} className="rounded-lg bg-slate-100 p-2"><p className="mb-2 text-[9px] font-bold text-slate-600 sm:text-xs">{c.name}</p>{c.items.map(n=><div key={n} className={'mb-2 rounded-md border bg-white p-2.5 shadow-sm '+(i===1?'demo-card-move':'')}><p className="text-[10px] font-bold text-slate-800">{n}</p><p className="mt-1 text-[8px] text-slate-400">Oportunidade solar · PE</p><p className="mt-2 text-[8px] font-bold text-slate-600">R$ 18.900,00</p></div>)}</div>)}</div>;
+function rounded(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, color: string) {
+  c.fillStyle = color; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill();
 }
-function Datasheets() {
- return <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6"><div><p className="mb-3 text-xs font-bold text-slate-800">Biblioteca de Datasheets</p><div className="rounded border p-2 text-[10px] text-slate-400">⌕ Buscar fabricante ou equipamento...</div>{['Módulo fotovoltaico 550 W','Inversor string trifásico','Estrutura para telhado'].map((n,i)=><div key={n} className="mt-2 flex items-center gap-3 rounded border border-slate-200 p-3"><b className="rounded bg-red-50 p-2 text-[9px] text-red-600">PDF</b><div><p className="text-[10px] font-bold text-slate-700">{n}</p><p className="text-[8px] text-slate-400">Ficha técnica · PDF</p></div><span className="ml-auto text-emerald-700">↓</span></div>)}</div><div className="rounded-lg bg-slate-100 p-4"><div className="mx-auto max-w-[220px] bg-white p-4 shadow"><p className="border-b pb-3 text-center text-[9px] font-black">FICHA TÉCNICA · EXEMPLO</p><div className="mt-4 grid h-24 place-items-center bg-gradient-to-br from-slate-800 to-blue-900"><span className="text-2xl text-white">▦</span></div><p className="mt-3 text-xs font-bold">Módulo fotovoltaico</p><p className="mt-1 text-[9px] text-slate-500">Potência nominal: 550 W</p><p className="mt-3 text-[8px] text-slate-400">Dados técnicos e características do equipamento.</p></div></div></div>;
+function write(c: CanvasRenderingContext2D, value: string, x: number, y: number, size: number, color: string, weight = 500) {
+  c.fillStyle = color; c.font = weight + ' ' + size + 'px Arial, sans-serif'; c.fillText(value, x, y);
 }
-function Document({ power }: { power: boolean }) {
- const labels = power ? ['Cliente','Consumo mensal','Potência do sistema','Investimento'] : ['Nome do titular','CPF / CNPJ','Unidade consumidora','Concessionária'];
- const values = power ? ['Mariana Costa','650 kWh/mês','5,50 kWp','R$ 18.900,00'] : ['Mariana Costa','123.***.***-00','UC 00012345','Neoenergia'];
- return <div className="grid gap-4 p-4 sm:grid-cols-2 sm:p-6"><div><p className="mb-3 text-xs font-bold text-slate-800">{power?'Dados da proposta':'Dados para procuração'}</p>{labels.map((x,i)=><div key={x} className="mb-2 rounded border p-2.5"><p className="text-[8px] font-bold uppercase text-slate-400">{x}</p><p className="mt-1 text-[10px] font-semibold text-slate-700">{values[i]}</p></div>)}<div className="rounded bg-emerald-800 p-3 text-center text-[9px] font-bold text-white">{power?'Gerar proposta em PDF':'Gerar procuração'} ↗</div></div><div className="bg-slate-100 p-3"><div className="mx-auto min-h-[245px] max-w-[280px] bg-white p-5 shadow"><p className="border-b-2 border-emerald-800 pb-3 text-center text-[9px] font-black uppercase">{power?'Proposta comercial · Energia solar':'Instrumento particular de procuração'}</p><p className="mt-4 text-[8px] text-slate-400">ASAweb · DOCUMENTO DEMONSTRATIVO</p>{Array.from({length:7},(_,i)=><div key={i} className="mt-3 h-1.5 rounded bg-slate-100" style={{width:(95-(i%3)*9)+'%'}}/>)}{power&&<div className="mt-5 grid grid-cols-3 gap-1">{['5,5 kWp','690 kWh','3,8 anos'].map(x=><div key={x} className="bg-slate-50 p-2 text-[8px] font-bold">{x}</div>)}</div>}<div className="mt-8 border-t pt-3 text-center text-[8px] text-slate-400">Prévia ilustrativa</div></div></div></div>;
+function productWindow(c: CanvasRenderingContext2D, mode: string, time: number) {
+  const x = 970, y = 145, w = 790;
+  c.save(); c.translate(Math.sin(time * .7) * 9, Math.cos(time * .5) * 6);
+  rounded(c,x,y,w,700,26,'#ffffff'); rounded(c,x,y,w,66,26,'#f8fafc'); c.fillStyle='#f8fafc'; c.fillRect(x,y+35,w,31);
+  ['#f87171','#fbbf24','#34d399'].forEach((color,i)=>{c.fillStyle=color;c.beginPath();c.arc(x+30+i*25,y+33,7,0,Math.PI*2);c.fill();});
+  rounded(c,x+150,y+18,470,30,8,'#fff'); write(c,'app.asaweb.tech',x+170,y+39,14,'#94a3b8');
+  if(mode==='kanban') {
+    write(c,'Funil comercial',x+40,y+112,29,'#0f172a',800); write(c,'Acompanhe suas oportunidades',x+40,y+143,15,'#64748b');
+    const columns=[['NOVO LEAD','Ana Paula','Rafael Lima'],['EM NEGOCIAÇÃO','Mariana Costa','Carlos Souza'],['PROPOSTA ENVIADA','João Henrique'],['FECHADO','Mercado Boa Vista']];
+    columns.forEach((col,i)=>{const xx=x+30+i*185;rounded(c,xx,y+174,170,470,12,'#f1f5f9');write(c,col[0],xx+12,y+202,12,'#475569',800);col.slice(1).forEach((name,j)=>{const yy=y+220+j*150+(i===1&&j===0?Math.sin(time*2)*8:0);rounded(c,xx+9,yy,152,128,10,'#fff');write(c,name,xx+20,yy+30,15,'#0f172a',700);write(c,'Projeto fotovoltaico',xx+20,yy+56,11,'#94a3b8');write(c,'R$ 18.900',xx+20,yy+96,14,'#047857',700);});});
+  } else if(mode==='library') {
+    write(c,'Biblioteca de equipamentos',x+40,y+112,28,'#0f172a',800); rounded(c,x+40,y+140,700,48,9,'#f1f5f9'); write(c,'⌕  Buscar fabricante ou equipamento...',x+60,y+171,16,'#94a3b8');
+    ['Módulo fotovoltaico 550 W','Inversor string trifásico','Estrutura para telhado','Cabo solar fotovoltaico'].forEach((name,i)=>{const yy=y+212+i*96;rounded(c,x+40,yy,700,78,12,'#fff');rounded(c,x+56,yy+14,48,48,8,'#fff1f2');write(c,'PDF',x+65,yy+43,13,'#e11d48',800);write(c,name,x+124,yy+33,17,'#1e293b',700);write(c,'Ficha técnica · Documento PDF',x+124,yy+57,12,'#94a3b8');write(c,'↗',x+690,yy+46,20,'#059669',700);});
+  } else {
+    write(c,mode==='document'?'Gerador de procuração':'Proposta comercial',x+40,y+112,28,'#0f172a',800);
+    rounded(c,x+40,y+145,315,480,12,'#f8fafc');
+    const labels=mode==='document'?['Titular','CPF / CNPJ','Unidade consumidora','Concessionária']:['Cliente','Consumo mensal','Potência do sistema','Investimento'];
+    const values=mode==='document'?['Mariana Costa','123.***.***-00','UC 00012345','Neoenergia']:['Mariana Costa','650 kWh/mês','5,50 kWp','R$ 18.900,00'];
+    labels.forEach((label,i)=>{const yy=y+177+i*91;write(c,label.toUpperCase(),x+60,yy,11,'#64748b',800);rounded(c,x+60,yy+12,275,46,8,'#fff');write(c,values[i],x+75,yy+42,14,'#334155',600);});
+    rounded(c,x+60,y+550,275,44,8,'#047857');write(c,mode==='document'?'GERAR PROCURAÇÃO':'GERAR PROPOSTA PDF',x+84,y+578,12,'#fff',800);
+    rounded(c,x+390,y+145,350,480,8,'#e2e8f0');rounded(c,x+420,y+166,290,438,4,'#fff');write(c,mode==='document'?'INSTRUMENTO DE PROCURAÇÃO':'PROPOSTA COMERCIAL',x+445,y+211,13,'#0f172a',800);write(c,'ASAweb · ENERGIA SOLAR',x+445,y+240,10,'#047857',800);
+    for(let i=0;i<10;i++) rounded(c,x+445,y+278+i*23,220-(i%3)*20,5,2,'#e2e8f0');
+    if(mode==='proposal'){['5,5 kWp','690 kWh','3,8 anos'].forEach((v,i)=>{rounded(c,x+445+i*78,y+520,70,42,5,'#ecfdf5');write(c,v,x+452+i*78,y+545,10,'#047857',700);});}
+  }
+  c.restore();
+}
+function render(c: CanvasRenderingContext2D, time: number) {
+  const scene=scenes.find(s=>time>=s.from&&time<s.to)??scenes[5];
+  const local=(time-scene.from)/(scene.to-scene.from);
+  const fade=Math.min(1,local*4,(1-local)*4+.02);
+  const bg=c.createLinearGradient(0,0,WIDTH,HEIGHT);bg.addColorStop(0,'#071c18');bg.addColorStop(.6,'#103c2d');bg.addColorStop(1,'#071a17');c.fillStyle=bg;c.fillRect(0,0,WIDTH,HEIGHT);
+  c.save();c.globalAlpha=.12;
+  for(let i=0;i<15;i++){const xx=(i*190+time*27)%2200-100;c.fillStyle='#d6aa50';c.beginPath();c.arc(xx,100+(i%5)*220,65+(i%3)*35,0,Math.PI*2);c.fill();}
+  c.restore();
+  c.fillStyle='#d6aa50';c.fillRect(130,140,58,5);c.globalAlpha=fade;
+  write(c,scene.label,130,205,18,'#f5c76a',800);
+  scene.title.forEach((line,i)=>write(c,line,130,355+i*96,67,'#fff',800));
+  write(c,scene.copy,132,590,22,'#d1e5dc',500);
+  if(scene.mode!=='brand')productWindow(c,scene.mode,time);
+  else {
+    c.save();c.translate(1450,550);c.rotate(time*.07);c.strokeStyle='rgba(245,199,106,.55)';c.lineWidth=3;
+    for(let i=0;i<5;i++){c.beginPath();c.arc(0,0,90+i*55,0,Math.PI*1.65);c.stroke();}c.restore();
+    write(c,'asa',1220,580,112,'#fff',900);write(c,'web',1410,580,112,'#f5c76a',900);write(c,'ENERGIA SOLAR',1240,630,20,'#d1e5dc',800);
+  }
+  c.globalAlpha=1;c.fillStyle='rgba(255,255,255,.25)';c.fillRect(130,930,1660,3);c.fillStyle='#f5c76a';c.fillRect(130,930,1660*time/LENGTH,3);
+  write(c,'ASAWEB  ·  TECNOLOGIA PARA INTEGRADORES SOLARES',130,980,14,'#c3d8cf',700);
+  write(c,'0:'+String(Math.floor(time)).padStart(2,'0')+'  /  1:08',1640,980,14,'#c3d8cf',700);
 }
 
 export default function ProductDemoAnimation() {
- const [active,setActive]=useState(0); const [playing,setPlaying]=useState(true);
- useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setActive(v=>(v+1)%4),8000);return()=>window.clearInterval(timer);},[playing]);
- return <section aria-label="Demonstração animada das funcionalidades Asaweb" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"><style>{'@keyframes enterDemo{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes moveDemo{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}.demo-scene{animation:enterDemo .5s ease both}.demo-card-move{animation:moveDemo 2.5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.demo-scene,.demo-card-move{animation:none!important}}'}</style><div className="flex flex-wrap items-center justify-between gap-3 border-b bg-slate-50 px-4 py-3"><span className="text-[10px] font-semibold text-slate-500">●　●　●　 app.asaweb.tech / demonstração</span><span className="rounded-full bg-emerald-100 px-3 py-1 text-[9px] font-bold text-emerald-800">PRÉVIA ILUSTRATIVA</span></div><div className="grid lg:grid-cols-[.7fr_1.3fr]"><div className="flex flex-col justify-between bg-[#102e25] p-5 text-white sm:p-7"><div><p className="text-[9px] font-black uppercase tracking-widest text-amber-300">{String(active+1).padStart(2,'0')} / 04　{scenes[active].tag}</p><h3 className="mt-4 text-2xl font-black sm:text-3xl">{scenes[active].title}</h3><p className="mt-3 text-sm leading-6 text-emerald-50/75">{scenes[active].subtitle}</p></div><div className="mt-7"><div className="mb-3 flex gap-1.5">{scenes.map((s,i)=><button key={s.title} type="button" aria-label={'Mostrar '+s.title} aria-pressed={active===i} onClick={()=>setActive(i)} className={'h-1.5 flex-1 rounded '+(active===i?'bg-amber-300':'bg-white/25')}/>)}</div><div className="flex items-center justify-between"><button type="button" onClick={()=>setActive(v=>(v+3)%4)} className="text-[10px] font-bold">← Anterior</button><button type="button" onClick={()=>setPlaying(v=>!v)} className="rounded border border-white/30 px-3 py-2 text-[10px] font-bold">{playing?'Pausar':'Reproduzir'}</button><button type="button" onClick={()=>setActive(v=>(v+1)%4)} className="text-[10px] font-bold">Próxima →</button></div></div></div><div className="min-w-0 bg-white"><div key={active} className="demo-scene">{active===0?<Kanban/>:active===1?<Datasheets/>:active===2?<Document power={false}/>:<Document power/>}</div><p className="border-t px-4 py-2 text-center text-[8px] text-slate-400">Dados fictícios e telas reconstruídas para demonstração. Não é uma gravação da aplicação.</p></div></div></section>;
+  const canvas=useRef<HTMLCanvasElement>(null);
+  const [playing,setPlaying]=useState(true);
+  const [muted,setMuted]=useState(true);
+  const [progress,setProgress]=useState(0);
+  const [ready,setReady]=useState(false);
+  useEffect(()=>{
+    const element=canvas.current;const context=element?.getContext('2d');if(!element||!context)return;
+    let raf=0;let start=performance.now();let paused=0;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick=(now:number)=>{
+      if(!playing){paused=now;return;}
+      if(paused){start+=now-paused;paused=0;}
+      const seconds=reduced?0:Math.min(LENGTH,(now-start)/1000);
+      render(context,seconds);setProgress(seconds);setReady(true);
+      if(seconds>=LENGTH){setPlaying(false);return;}
+      raf=requestAnimationFrame(tick);
+    };
+    raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf);
+  },[playing]);
+  useEffect(()=>{
+    if(muted||!playing)return;
+    const Audio=window.AudioContext;if(!Audio)return;
+    const audio=new Audio();const master=audio.createGain();master.gain.value=.025;master.connect(audio.destination);
+    const notes=[110,146.83,164.81,220];let i=0;
+    const play=()=>{if(audio.state!=='running')return;const osc=audio.createOscillator();const gain=audio.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audio.currentTime);gain.gain.exponentialRampToValueAtTime(.2,audio.currentTime+.45);gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+2.4);osc.connect(gain);gain.connect(master);osc.start();osc.stop(audio.currentTime+2.5);};
+    play();const id=window.setInterval(play,2600);return()=>{window.clearInterval(id);void audio.close();};
+  },[muted,playing]);
+  return <section aria-label="Filme institucional Asaweb" className="overflow-hidden rounded-2xl bg-[#071c18] shadow-2xl">
+    <div className="relative aspect-video w-full">
+      <canvas ref={canvas} width={WIDTH} height={HEIGHT} className="h-full w-full object-contain" aria-label="Filme institucional animado com as ferramentas Asaweb" />
+      {!ready&&<div className="absolute inset-0 grid place-items-center text-sm text-white">Preparando o filme institucional…</div>}
+    </div>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0b241e] px-4 py-4 text-white sm:px-6">
+      <div><p className="text-sm font-bold">Asaweb — filme institucional</p><p className="mt-1 text-xs text-emerald-100/60">68 segundos · animação cinematográfica em tempo real</p></div>
+      <div className="flex items-center gap-2">
+        <button type="button" onClick={()=>{setProgress(0);setPlaying(true);}} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">Reiniciar</button>
+        <button type="button" onClick={()=>setPlaying(v=>!v)} className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950">{playing?'Pausar':'Reproduzir'}</button>
+        <button type="button" onClick={()=>setMuted(v=>!v)} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">{muted?'Ativar trilha':'Silenciar'}</button>
+      </div>
+    </div>
+    <div className="h-1 bg-white/10"><div className="h-full bg-amber-400 transition-[width] duration-200" style={{width:(progress/LENGTH*100)+'%'}} /></div>
+    <p className="px-4 py-3 text-center text-[10px] text-emerald-100/50">Interfaces reconstruídas para fins institucionais, com dados fictícios. Não representam gravações de operações reais.</p>
+  </section>;
 }
