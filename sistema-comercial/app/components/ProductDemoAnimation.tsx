@@ -74,7 +74,7 @@ export default function ProductDemoAnimation() {
   const canvas=useRef<HTMLCanvasElement>(null);
   const [playing,setPlaying]=useState(true);
   const [muted,setMuted]=useState(true);
-  const [progress,setProgress]=useState(0);
+  const [progress,setProgress]=useState(0);\n  const elapsedRef=useRef(0);
   const [ready,setReady]=useState(false);
   useEffect(()=>{
     const element=canvas.current;const context=element?.getContext('2d');if(!element||!context)return;
@@ -106,7 +106,7 @@ export default function ProductDemoAnimation() {
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0b241e] px-4 py-4 text-white sm:px-6">
       <div><p className="text-sm font-bold">Asaweb — filme institucional</p><p className="mt-1 text-xs text-emerald-100/60">68 segundos · animação cinematográfica em tempo real</p></div>
       <div className="flex items-center gap-2">
-        <button type="button" onClick={()=>{setProgress(0);setPlaying(true);}} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">Reiniciar</button>
+        <button type="button" onClick={()=>{elapsedRef.current=0;setProgress(0);setPlaying(true);}} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">Reiniciar</button>
         <button type="button" onClick={()=>setPlaying(v=>!v)} className="rounded-lg bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950">{playing?'Pausar':'Reproduzir'}</button>
         <button type="button" onClick={()=>setMuted(v=>!v)} className="rounded-lg border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10">{muted?'Ativar trilha':'Silenciar'}</button>
       </div>
